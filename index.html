@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN" data-edition="reader">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfdfc">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Maggie 手记</title>
+  <link rel="stylesheet" href="./style.css?v=241306615168">
+  <link rel="stylesheet" href="./garden.css?v=fea699c65af6">
+  <link rel="icon" type="image/svg+xml" href="./fish-mark.svg">
+  <script src="./metrics.js?v=f723cc8ad68a" defer></script>
+  <script src="./journal.js?v=fd921202db78" defer></script>
+  <script src="./insights.js?v=eb6d53a2cdae" defer></script>
+  <script src="./anniversaries.js?v=74cd5c9cb4a2" defer></script>
+  <script src="./keepsakes.js?v=7fe16d3e0d69" defer></script>
+  <script src="./app.js?v=1564f7debc3f" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap rail">
+      <a class="brand" href="#home" aria-label="Maggie 手记首页">
+        <span class="minnow" aria-hidden="true"></span>
+        <span>Maggie 手记</span>
+      </a>
+      <nav aria-label="手记目录"></nav>
+      <div class="actions tools">
+        <button data-action="search" class="search-btn" aria-label="搜索手记"></button>
+        <button data-action="import" class="icon-button" id="bring" title="导入聊天" aria-label="导入聊天"></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap" id="page"><div class="empty">正在读取手记…</div></main>
+  <footer class="wrap"><div id="count"></div><div class="local"></div></footer>
+  <dialog id="modal"><form id="editor"></form></dialog>
+  <dialog id="finder">
+    <form id="search" role="search">
+      <input id="query" type="search" aria-label="搜索时光和约定" placeholder="搜索时光和约定" maxlength="120" autocomplete="off">
+      <button type="submit" class="btn">搜索</button>
+    </form>
+    <div id="quick"></div>
+  </dialog>
+  <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
