@@ -51,6 +51,35 @@ function toast(s){
   clearTimeout(statusTimer);$("#toast").textContent=s;
   statusTimer=setTimeout(()=>$("#toast").textContent="",3500);
 }
+function setupMusic(){
+  const audio=$("#new-year-audio"), button=$("#music-toggle");
+  audio.volume=0.5;
+  function reflect(){
+    const active=!audio.paused&&!audio.error;
+    button.classList.toggle("playing",active);
+    const label=(active?"暂停":"播放")+"新年音乐《零点的来信》";
+    button.title=label;
+    button.setAttribute("aria-label",label);
+  }
+  audio.addEventListener("playing",reflect);
+  audio.addEventListener("pause",reflect);
+  audio.addEventListener("error",reflect);
+  button.addEventListener("click",async()=>{
+    if(!audio.paused&&!audio.error){
+      audio.pause();
+      return;
+    }
+    if(audio.error)audio.load();
+    try{
+      await audio.play();
+    }catch(err){
+      if(err.name==="AbortError")return;
+      reflect();
+      toast("音乐暂时没能播放，请稍后再试。");
+    }
+  });
+}
+setupMusic();
 async function load(){
   const resp=await fetch(reader?"./journal.json":"/data",{cache:"no-store"});
   const json=await resp.json();
