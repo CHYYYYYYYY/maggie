@@ -101,10 +101,15 @@ function setupMusic(){
 }
 setupMusic();
 async function load(){
-  const resp=await fetch(reader?"./journal.json":"/data",{cache:"no-store"});
-  const json=await resp.json();
-  if(!resp.ok)throw Error(json.error||"读取失败");
-  db=json;docs=db.batches.flatMap(b=>b.documents);
+  const embedded=reader&&$("#journal-data");
+  if(embedded)db=JSON.parse(embedded.textContent);
+  else{
+    const resp=await fetch(reader?"./journal.json":"/data",{cache:"no-store"});
+    const json=await resp.json();
+    if(!resp.ok)throw Error(json.error||"读取失败");
+    db=json;
+  }
+  docs=db.batches.flatMap(b=>b.documents);
   fileById=new Map(docs.map(d=>[d.id,d]));
   allStats=Metrics.build(docs);total=allStats.total;
   $("#count").textContent="Maggie 手记　 /　 苏州与圣迭戈";

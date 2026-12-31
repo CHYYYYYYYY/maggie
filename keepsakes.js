@@ -70,6 +70,9 @@ function randomPlan(){
 }
 
 let lastDate=suzhouToday();
+function letterSource(n){
+  return document.getElementById("scan-"+n)?.textContent||"./letter-"+n+".png";
+}
 function letter(){
   const n=Number(arg);
   if(n!==1&&n!==2)return '<section class="postbox">'+
@@ -81,7 +84,7 @@ function letter(){
   return '<section class="letter-view"><div class="page-tools">'+link("letter",svg("letter")+"收起","sub-button")+
     '<span>新年信　'+n+' / 2</span>'+btn("zoom",svg("zoom")+"放大看","sub-button",'aria-pressed="false"')+
     '</div><div class="paper-window" tabindex="0" aria-label="手写信">'+
-    '<img fetchpriority="high" class="letter-page" src="./letter-'+n+'.png" alt="给 Maggie 的新年信原件，第 '+n+' 页" width="1344" height="1792"></div>'+
+    '<img fetchpriority="high" class="letter-page" src="'+letterSource(n)+'" alt="给 Maggie 的新年信原件，第 '+n+' 页" width="1344" height="1792"></div>'+
     '<div class="page-foot">'+(n===1?link("letter/2","读下一页","btn"):link("letter/1","读上一页","outline")+link("letter","合上信封","btn"))+'</div></section>';
 }
 function zoomLetter(ev){
@@ -101,7 +104,15 @@ function positionLetter(){
   const n=Number(arg);
   let start;
   const turn=(dir)=>{if(n+dir>=1&&n+dir<=2)navigate("letter/"+(n+dir));};
-  box.querySelector("img").addEventListener("click",zoomLetter);
+  const scan=box.querySelector("img");
+  scan.addEventListener("click",zoomLetter);
+  function retryScan(){
+    if(!scan.isConnected||scan.dataset.retried||scan.src.startsWith("data:"))return;
+    scan.dataset.retried="1";
+    scan.src=letterSource(n)+"?retry=1";
+  }
+  scan.addEventListener("error",retryScan,{once:true});
+  if(scan.complete&&!scan.naturalWidth)retryScan();
   box.addEventListener("touchstart",ev=>{start=ev.touches.length===1?ev.touches[0]:null;},{passive:true});
   box.addEventListener("touchend",ev=>{
     if(!start||box.classList.contains("zoomed")||window.visualViewport?.scale>1)return;
@@ -110,7 +121,7 @@ function positionLetter(){
     start=null;
   },{passive:true});
   const next=new Image();
-  next.fetchPriority="low";next.src="./letter-"+(3-n)+".png";
+  next.fetchPriority="low";next.src=letterSource(3-n);
 }
 function keepsakeAction(b){
   const id=Number(b.dataset.id);

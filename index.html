@@ -7,15 +7,731 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <title>Maggie 手记</title>
-  <link rel="stylesheet" href="./style.css?v=241306615168">
-  <link rel="stylesheet" href="./garden.css?v=483337307a9a">
+  <style>
+/* Shared controls and data views */
+:root{
+  --ground:#f8f7f2; --paper:#fffefa; --ink:#1b3551; --body:#3d5063; --light:#657589; --line:#e2e2d9;
+  --blue:#305f86; --deep:#214568; --wash:#eaf0f4; --red:#bf5035; --peach:#f9e9df; --corner:16px;
+  --serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;
+  --soft:0 2px 4px #18304703,0 7px 20px #26384a04;
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  color:var(--ink);background:var(--ground);font-variant-numeric:tabular-nums;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,blockquote{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit;min-width:0}
+button,a,select,summary{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;padding:0}
+:focus-visible{outline:3px solid #77a2c4;outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+input,textarea,select{background:#fff;border:1px solid #d2dae0;border-radius:9px;padding:10px 13px}
+textarea{resize:vertical}
+::selection{background:#ffdfc2}
+mark{color:#873e23;background:#ffe4bd;border-radius:3px}
+h1,h2,h3,blockquote{font-family:var(--serif);line-height:1.42;font-weight:650}
+h1{font-size:clamp(31px,3.2vw,41px);letter-spacing:.025em}
+h2{font-size:23px;letter-spacing:.025em}
+h3{font-size:19px}
+small,.muted,.hint,.caption{color:var(--light);font-size:13px}
+.ico{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}
+.wrap{width:min(1200px,91%);margin:0 auto}
+main{min-height:calc(100vh - 180px);padding:38px 0 68px;overflow-wrap:anywhere}
+.rail,.brand,nav,.nav-link,.actions,.between,.bar,.headline,.row,footer,.clocks,.tools,.brand span,.plan-progress{display:flex;align-items:center}
+.rail,.between,.bar,.headline,footer{justify-content:space-between;gap:14px}
+.actions,.row{gap:10px}
+.headline>.actions{flex-shrink:0}
+.headline>div:first-child{min-width:0}
+.btn,.outline,.text-link,.icon-button,.sub-button,.chip,.search-btn,.select,.tag,.tick,.local,.order,.eyebrow{display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:none}
+.btn,.outline,.icon-button,.sub-button,.chip,.search-btn,.text-link,.tick{transition:background-color .16s,color .16s,border-color .16s}
+.btn,.outline,.search-btn,.select{font-size:14px;line-height:1.5;font-weight:520;min-height:42px;border-radius:10px;padding:10px 17px;border:1px solid transparent}
+.btn{background:var(--deep);color:white;box-shadow:0 2px 3px #0c2c5011}
+.btn:not(:disabled):hover{background:#143657}
+.outline,.search-btn,.select{background:var(--paper);border-color:#d7dcd9;color:var(--deep)}
+.outline:not(:disabled):hover,.search-btn:hover,.select:hover,.icon-button:hover,.tick:hover{background:var(--wash);border-color:#b9ccda}
+.search-btn{gap:10px;font-size:13px;background:#f8f8f5;color:#566779;padding:7px 12px;min-height:39px}
+kbd{line-height:1.45;font-family:inherit;font-size:11px;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.icon-button{height:34px;width:34px;border-radius:8px;color:var(--light)}
+.icon-button[aria-pressed=true],.icon-button[aria-pressed=true]:hover{color:var(--red);background:var(--peach)}
+#bring{min-height:40px;padding:8px 14px}
+.text-link,.sub-button{font-size:13px;color:var(--blue);font-weight:500;gap:5px}
+.text-link:hover,.sub-button:hover{color:var(--red)}
+.text-link .ico,.sub-button .ico{width:16px;height:16px}
+footer{border-top:1px solid var(--line);color:var(--light);font-size:13px;padding:22px 0 30px}
+.local:before{content:"";width:7px;height:7px;border-radius:50%;background:#579481}
+.headline{margin:0 0 30px}
+.headline p{color:var(--light);font-size:14px;margin-top:6px}
+.eyebrow,.order{font-size:11px;font-weight:620;line-height:1.6;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.eyebrow{margin-bottom:8px}
+.bar{margin:28px 0 14px}
+.panel,.overview,.plan-progress{border:1px solid var(--line);border-radius:var(--corner);background:var(--paper);box-shadow:var(--soft)}
+.body{flex:1;min-width:0}
+.empty{grid-column:1/-1;display:grid;justify-items:center;align-content:center;gap:14px;color:var(--light);padding:48px 15px;font-size:14px}
+.empty .ico{width:32px;height:32px}
+.tag{background:var(--wash);font-size:12px;line-height:1.5;color:var(--blue);border-radius:6px;padding:4px 9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:7px 13px;background:#fffef9;border:1px solid var(--line);color:var(--body);border-radius:24px;gap:7px}
+.chip b{font-weight:500;color:#737e87;font-size:12px}
+.chip:hover{border-color:#9fb6c5}
+.chip.active{color:#fff;background:var(--deep);border-color:var(--deep)}
+.chip.active b{color:#dae7f4}
+.clocks{gap:18px;font-size:13px;color:var(--body)}
+.clocks span{display:inline-flex;align-items:center;gap:6px}
+.clocks b{font-weight:550}
+.overview{display:grid;grid-template-columns:repeat(4,1fr);margin:23px 0 5px;padding:22px 0}
+.meter{padding:1px clamp(15px,2.5vw,36px);display:grid;position:relative;gap:6px}
+.meter+.meter{border-left:1px solid var(--line)}
+.meter span{display:flex;align-items:center;gap:7px;color:var(--body);font-size:14px}
+.meter span .ico{color:var(--blue)}
+.meter:nth-child(3) span .ico,.meter:nth-child(4) span .ico{color:var(--red)}
+.meter strong{font:500 clamp(28px,3vw,38px)/1.15 Georgia,serif;letter-spacing:-.025em}
+.meter>.ico{position:absolute;right:23px;top:calc(50% - 8px);color:#909da5;width:16px}
+a.meter:hover strong{color:var(--red)}
+.tick{border-radius:50%;width:23px;height:23px;border:1.6px solid #8ca2b3}
+.tick.done{background:var(--blue);border-color:var(--blue);color:white}
+.tick.done:hover{background:var(--deep)}
+.tick .ico{width:15px;stroke-width:2.4}
+
+/* Logbook */
+.caption{display:block;font-size:12px;line-height:1.65}
+.modebar{padding:18px 3px 15px;border-bottom:1px solid var(--line)}
+.modebar .actions{gap:20px}
+.moment{position:relative}
+.moment-row p,.card p{color:var(--body);line-height:1.85;font-size:15px;white-space:pre-line}
+
+
+/* Measurements */
+.select{padding:0;position:relative;gap:0}
+.select select{width:100%;max-width:220px;appearance:none;cursor:pointer;padding:9px 31px 9px 39px;border:0;background:none;font-size:14px}
+.select>.ico{position:absolute;pointer-events:none;left:13px}
+.select>.ico:last-child{left:auto;right:9px;width:14px}
+.overview.figures{margin:0 0 12px;padding:25px 0}
+.word-breakdown{display:flex;align-items:center;flex-wrap:wrap;gap:7px 25px;margin:0 4px 20px;font-size:13px;color:var(--light)}
+.word-breakdown b{font-weight:600;color:var(--ink);margin-left:4px}
+.word-breakdown small{margin-left:auto}
+@media(max-width:710px){
+ .word-breakdown{gap:5px 14px;font-size:12px}
+ .word-breakdown small{width:100%;font-size:12px}
+}
+.figures .meter{gap:8px}
+.figures .meter strong{font-size:clamp(28px,3.1vw,43px)}
+.figures .meter small{font-size:12px}
+.stat-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:21px}
+.stat-layout>.ranking:only-child{grid-column:1/-1}
+.stat-layout .chart{margin:0}
+.stat-layout .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:485px;margin:18px 0 12px;padding:3px;background:var(--wash);border-radius:24px;gap:2px;overflow:visible}
+.stat-layout .chip{padding:7px 0;border:0;white-space:nowrap;font-size:clamp(12px,3.5vw,14px)}
+.stat-layout .chip:not(.active):hover{color:var(--red)}
+.stat-layout .chip:focus-visible{outline-offset:0}
+.chart{padding:24px 28px;min-width:0}
+.chart h2{font-size:21px}
+.chart .bar{margin:0}
+.ranks{display:grid;margin:6px -8px}
+.rank{display:grid;min-width:0;align-items:center;gap:14px;grid-template-columns:22px 70px auto 45px;padding:10px 8px;border-radius:7px;font-size:14px}
+.rank.metric-row{grid-template-columns:80px minmax(0,1fr) 56px}
+.rank:hover{background:#f5f5ef}
+.rank small{font:italic 15px/1 Georgia}
+.rank .ico{width:14px;color:#83929d}
+.rank progress,#checkword input{min-width:0}
+.rank b{white-space:nowrap;font-weight:550;font-size:14px;text-align:right}
+progress{appearance:none;display:block;border:0;width:100%;height:9px;background:#eef1f2;border-radius:12px;overflow:hidden;color:var(--fill,#6285a6)}
+progress::-webkit-progress-bar{background:#eef1f2;border-radius:12px}
+progress::-webkit-progress-value{border-radius:12px;background:var(--fill,#6285a6)}
+progress::-moz-progress-bar{border-radius:12px;background:var(--fill,#6285a6)}
+.rank:first-child{--fill:#d77751}
+.rank:nth-child(2){--fill:#375f84}
+.rank:nth-child(3){--fill:#50779a}
+.rank:nth-child(n+6){--fill:#91adc4}
+.rank:hover progress{--fill:var(--red)}
+#checkword,#search{display:flex;align-items:center;gap:9px;margin:16px 0 10px;padding:5px 5px 5px 14px;background:#f7f8f6;border:1px solid var(--line);border-radius:11px}
+#checkword input,#search input{flex:1;padding:4px;border:none;background:transparent;font-size:14px}
+#checkword .outline{padding:7px 14px;min-height:36px;font-size:13px}
+#checkword .ico,#search .ico{color:var(--light)}
+.return{margin-bottom:18px}
+
+/* Plans */
+.plan-progress{gap:22px;margin:0 0 26px;padding:17px 24px;--fill:#498779}
+.plan-progress>span{flex:none;white-space:nowrap;font-weight:550}
+.plan-progress progress{flex:1;min-width:0}
+.plan-progress>div{display:flex;gap:13px;align-items:center;white-space:nowrap}
+.plan-progress strong{font:500 23px Georgia}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.card{padding:17px 23px;display:flex;flex-direction:column;gap:12px}
+.card.checked{background:#edf3ed}
+.card.checked .tag{background:#dbe9df;color:#2d675c}
+.card-title{display:flex;align-items:center;gap:19px}
+.card p{flex:1;font-size:14px}
+.card .kind-0{background:#e5efe7;color:#2b665a}
+.card .kind-2{background:#f8ecd6;color:#845c29}
+.card .kind-3{background:#f5e4de;color:#954731}
+.card .adopt{align-self:flex-start;display:flex;align-items:center;gap:4px;font-size:13px;color:var(--blue);padding:6px 0}
+.adopt:hover,.reset-shelf:hover{color:var(--red)}
+.chip.idea-chip{border-style:dashed;border-color:#b9957a}
+.idea-chip.active{background:#9a4c35;color:white;border-style:solid}
+.shelf-note{margin:15px 0 0;color:var(--body);font-size:14px}
+.shelf-tools,.shelf-tools>div,.leaf-pages,.leaf-pages>span,.topic-select{display:flex;align-items:center;gap:12px}
+.shelf-tools{justify-content:space-between;flex-wrap:wrap;padding:16px 0 0}
+.shelf-tools>div{flex-wrap:wrap}
+.topic-select{position:relative}
+.topic-select select,.leaf-pages select{font-size:13px;color:var(--deep);padding:8px 12px;background:var(--paper);border-color:var(--line)}
+.topic-select select{padding-right:31px;appearance:none}
+.topic-select .ico{position:absolute;right:10px;width:14px;pointer-events:none}
+.reset-shelf{color:var(--blue);font-size:12px}
+.leaf-pages{justify-content:center;font-size:13px;white-space:nowrap}
+.leaf-pages>span{color:var(--light);opacity:.68;gap:5px}
+.leaf-pages .ico{width:15px}
+.leaf-pages a{min-height:36px}
+:is(.grid,.stream)+.leaf-pages{padding:25px 0 0;margin-top:24px;border-top:1px solid var(--line)}
+.card-title h3{min-width:0}
+@media(max-width:640px){
+ .shelf-tools,.shelf-tools>div{gap:9px}
+ .shelf-tools>.leaf-pages{flex:1 0 100%;justify-content:space-between}
+ .shelf-tools>div:first-child{flex:1 0 100%}
+ .reset-shelf{margin-left:auto}
+ .leaf-pages select{padding:7px 9px}
+}
+@media print{
+ .shelf-tools,.leaf-pages,.card .adopt{display:none}
+}
+.received .ico{margin-right:6px}
+
+
+/* Search & input */
+.hit:hover{background:#f4f6f5}
+.hit{display:block;padding:16px 25px}
+.hit+.hit{border-top:1px solid var(--line)}
+.hit .muted{margin-top:5px}
+.results{margin:15px 0;overflow:hidden}
+dialog{color:inherit;background:var(--paper);padding:0;width:min(555px,93vw);max-height:88dvh;overflow:auto;border:0;border-radius:20px;box-shadow:0 15px 90px #1631443d;overscroll-behavior:contain;overflow-wrap:anywhere}
+dialog.long,dialog.wide{width:min(760px,93vw)}
+dialog::backdrop{background:#18344955;backdrop-filter:blur(4px)}
+#editor,#finder{padding:26px}
+#editor>label{display:flex;flex-direction:column;gap:5px;font-size:14px;margin:15px 0}
+#editor>label.row{flex-direction:row}
+#editor .actions{justify-content:flex-end;margin-top:17px}
+#editor .muted{margin:14px 0}
+#error{color:#af3628;font-size:14px}
+.sheet-head{position:sticky;top:0;z-index:2;background:var(--paper);padding:18px 25px 14px;border-bottom:1px solid var(--line)}
+.sheet-body{padding:18px 25px 26px}
+#search{margin-top:0}
+#quick .chips{margin-top:12px}
+#toast:not(:empty){position:fixed;bottom:35px;left:50%;transform:translateX(-50%);box-shadow:var(--soft);background:var(--ink);color:white;padding:11px 21px;border-radius:12px;z-index:10}
+body:has(dialog[open]){overflow:hidden}
+
+@media(min-width:1420px){
+}
+@media(max-width:1190px){
+ .wrap{width:93%}
+ .chart{padding:22px}
+ .meter>.ico{right:15px}
+}
+@media(max-width:1060px){
+ .grid{grid-template-columns:1fr 1fr}
+ .card{padding:17px 20px}
+ .stat-layout{gap:15px}
+ .rank{gap:9px;grid-template-columns:20px 57px auto 39px}
+ .chart{padding:20px 18px}
+}
+
+@media(max-width:900px){
+ .stat-layout{grid-template-columns:minmax(0,1fr)}
+ .headline{align-items:flex-start}
+ .headline .select select{max-width:190px}
+ .meter>.ico{display:none}
+ .headline:has(.select){flex-direction:column}
+ .headline:has(.select) .actions{justify-content:space-between;width:100%}
+}
+@media(max-width:710px){
+ .wrap{width:91.5%}
+ #bring{min-height:36px;font-size:13px;padding:7px 10px;gap:4px}
+ #bring .ico{width:16px}
+ main{padding:23px 0 40px}
+ main:has(.cover){padding-top:16px}
+ .headline{margin-bottom:21px;position:relative}
+ .headline:has([data-action="new"]){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px}
+ .headline:has([data-action="new"])>div:first-child{display:contents}
+ .headline:has([data-action="new"]) .eyebrow{grid-column:1/-1;margin:0}
+ .headline:has([data-action="new"]) .actions{grid-column:2;grid-row:2;margin:0;align-self:center}
+ .headline:has([data-action="new"]) p{grid-column:1/-1;grid-row:3;margin-top:0}
+ .headline h1{font-size:28px}
+ .headline p{font-size:13px;margin-top:5px}
+ .headline .btn,.headline .outline,.headline .select,.headline .select select{min-height:38px;font-size:13px}
+ .headline:not(:has(.select,[data-action="new"])) .actions{margin-top:20px}
+ .headline .actions{gap:7px}
+ .headline:has(.actions>a){flex-direction:column;gap:10px}
+ .headline:has(.actions>a) .actions{margin-top:0}
+ .eyebrow{font-size:10px;margin-bottom:5px;letter-spacing:.11em}
+ h2,.chart h2{font-size:20px}
+ h3{font-size:17px}
+ .btn,.outline{min-height:38px;font-size:13px;padding:8px 12px;gap:6px}
+ .btn .ico,.outline .ico{width:16px;height:16px}
+ .chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}
+ .filters .chips,main>.chips{flex-wrap:wrap}
+ .chip{padding:6px 11px}
+ .clocks{gap:10px;font-size:12px}
+ .clocks span{gap:3px}
+ .overview,.overview.figures{grid-template-columns:1fr 1fr;margin:14px 0;padding:0;overflow:hidden}
+ .meter,.figures .meter{padding:15px 18px;gap:4px}
+ .meter:nth-child(odd){border-left:0}
+ .meter:nth-child(n+3){border-top:1px solid var(--line)}
+ .meter span{font-size:13px}
+ .meter strong,.figures .meter strong{font-size:28px}
+ .meter span .ico{width:16px}
+ .bar{margin:22px 0 12px}
+ .word b{font-size:22px}
+ .modebar{padding:14px 1px 12px;gap:4px}
+ .modebar .actions{gap:13px}
+ .modebar small,.sub-button{font-size:12px}
+ .moment-row p,.card p{font-size:14px}
+ .grid{margin-top:18px}
+ .card{margin-bottom:13px;padding:14px 18px}
+ .card-title h3{font-size:19px}
+ .card p{margin-bottom:6px}
+ .plan-progress{padding:15px 18px;gap:14px;margin-bottom:16px}
+ .plan-progress>div{gap:8px}
+ .chart{margin:14px 0;padding:19px 17px}
+ .chart .chips{margin:15px 0 11px;gap:5px}
+ .rank{gap:8px;padding:9px 7px}
+ .chart small{font-size:12px}
+ #checkword{gap:6px;padding-left:9px}
+ #checkword .outline{padding:6px 9px;font-size:12px}
+ .hit .muted{font-size:12px}
+ footer{font-size:12px;gap:7px;flex-wrap:wrap}
+ #editor,#finder,.sheet-body{padding:19px}
+ #search{gap:5px}
+ .sheet-head{padding:13px 20px}
+ #toast:not(:empty){width:max-content;max-width:90vw}
+}
+@media(max-width:385px){
+ .modebar small{display:none}
+ .modebar{justify-content:flex-end}
+ .headline .btn,.headline .outline{font-size:12px;padding-inline:9px}
+ .meter,.figures .meter{padding:13px}
+ .figures .meter strong{font-size:26px}
+ .headline:has(.select) .actions{flex-wrap:wrap}
+}
+@media print{
+ .mast,footer,.headline .actions,dialog,#toast{display:none!important}
+ body,:root{background:white}
+ main.wrap{padding:0;width:100%;color:black}
+}
+
+</style>
+  <style>
+/* Maggie 手记 */
+:root{
+  --ground:#fcfdfc;--paper:#fff;--line:#e0e8eb;--ink:#1d3746;--body:#415969;--light:#637784;
+  --deep:#244858;--blue:#356484;--red:#bc5634;--peach:#fff2e8;--wash:#eef5f8;
+  --corner:15px;--soft:none;
+  --hand:"Kaiti SC",STKaiti,KaiTi,"Songti SC",serif;
+  font-size:16px;
+}
+::selection{background:#fbe2ce}
+.wrap{width:min(1100px,89%)}
+.mast{position:sticky;top:0;z-index:8;background:#fcfdfcf7;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.rail{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;height:78px;margin:auto;gap:16px}
+.brand{justify-self:start;gap:10px;white-space:nowrap}
+.brand .minnow{width:43px}
+.brand span{font:600 21px/1.5 var(--serif);letter-spacing:.015em}
+nav{gap:clamp(25px,3vw,42px);height:100%}
+.nav-link{display:flex;align-items:center;position:relative;white-space:nowrap;height:100%;font-size:15px;color:#48606c}
+.nav-link.sel{font-weight:600;color:var(--ink)}
+.nav-link.sel:after{content:"";position:absolute;bottom:13px;left:50%;transform:translateX(-50%);width:19px;height:2px;background:#b86952;border-radius:20px}
+.nav-link:hover,.brand:hover,.line-item:hover,.almanac:hover{color:var(--red)}
+.tools{justify-self:end;gap:12px}
+.tools .search-btn,.tools #bring{border:none;padding:6px;gap:7px;background:transparent;font-size:14px;color:var(--body)}
+.tools .search-btn:hover,.tools #bring:hover{color:var(--red)}
+.tools .ico,.tools #bring .ico{width:19px;height:19px;display:block}
+#music-toggle{display:flex;align-items:center;justify-content:center;gap:7px;min-width:40px;height:40px;padding:0 14px;border-radius:30px;white-space:nowrap;font-size:14px;color:#a3482c;background:var(--peach);transition:background .2s,color .2s}
+#music-toggle:hover{background:#ffe6d5}
+#music-toggle.playing{background:#ab4e32;color:white}
+#music-toggle.playing .ico,.sound-wave{display:none}
+#music-toggle.playing .sound-wave{display:flex;width:19px;height:19px;align-items:center;justify-content:center;gap:2px}
+.sound-wave i{width:2.5px;height:9px;background:currentColor;border-radius:2px;animation:music-pulse .65s ease-in-out infinite alternate}
+.sound-wave i:nth-child(2){height:17px;animation-delay:-.35s}
+.sound-wave i:nth-child(3){height:13px;animation-delay:-.16s}
+.sound-wave i:nth-child(4){height:8px;animation-delay:-.48s}
+@keyframes music-pulse{from{transform:scaleY(.4)}to{transform:scaleY(1)}}
+.btn,.outline{border-radius:100px;padding:10px 20px;font-size:14px;font-weight:500}
+.btn{background:var(--deep);box-shadow:none}
+.outline,.select,.chip{background:transparent;border-color:#d8e1e5}
+.chip,.chip b,.sub-button,.text-link,.topic-select select,.leaf-pages select,.leaf-pages,.reset-shelf,.select select{font-size:14px}
+.sub-button,.text-link{color:#345e78}
+.leaf-pages select,#editor select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 49%,#547182 51%),linear-gradient(135deg,#547182 49%,transparent 51%);background-size:5px 5px;background-position:right 15px center,right 10px center;background-repeat:no-repeat}
+.local:before{display:none}
+footer{font-size:13px;margin-top:30px}
+main{padding:48px 0 68px}
+main:has(.intro){padding-top:0}
+.headline{margin:0 0 32px}
+.headline h1{font-weight:500;font-size:clamp(32px,3.5vw,41px)}
+.headline p,.moment-row p,.card p{font-size:1rem;color:var(--body);line-height:1.85}
+.headline p{color:var(--light);margin-top:7px}
+h2{font-weight:550;font-size:24px}
+h3{font-weight:550}
+.bar{margin:0 0 12px}
+/* Show just the blue pencil drawing in its original 448px square. */
+.minnow{display:inline-block;vertical-align:middle;width:48px;aspect-ratio:4/3;background:url("./fish-blue.png") 52.206% 53.165%/254.545% auto no-repeat;mix-blend-mode:multiply}
+
+/* 开篇 */
+.intro{display:grid;grid-template-columns:48% 52%;align-items:center;padding:45px 1% 46px}
+.intro-copy{padding:13px 0}
+.since,.salute{font-size:13px;letter-spacing:.16em;font-weight:520;color:var(--light)}
+.intro h1{font:400 clamp(55px,5.9vw,80px)/1.23 var(--serif);margin:15px 0 12px;letter-spacing:-.045em;color:#182f3d}
+.intro h1 i{font-weight:400;color:#ae5844;font-size:.82em;font-style:italic;vertical-align:5%;margin:0 .045em}
+.intro .actions{margin:29px 0 24px;gap:14px}
+.intro .btn,.intro .outline{min-height:46px;padding:11px 22px;font-size:15px}
+.clocks{font-size:14px;gap:21px;color:#566d7a}
+.clocks b{font-weight:500;color:var(--ink)}
+.clocks .ico{width:16px;height:16px;color:#728e9e}
+.clocks span:first-child .ico{color:#d0733a}
+/* One shared 360 × 156 viewport on the original artwork. The three
+   cutouts move independently without smoothing away the crayon edges. */
+.fish-friends{position:relative;width:min(86%,426px);aspect-ratio:360/156;justify-self:center;mix-blend-mode:multiply}
+.fish-friends span{position:absolute;inset:0;background:url("./fish-friends.png") center 52.055%/124.444% auto no-repeat}
+.fish-friends .cat{clip-path:inset(0 66% 0 0);transform-origin:18% 50%;animation:bob 5.8s ease-in-out infinite}
+.fish-friends .bubbles{clip-path:inset(0 50% 0 34%);animation:bob 4.6s ease-in-out -1s infinite}
+.fish-friends .friend{clip-path:inset(0 0 0 50%);animation:swim 6.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4%) rotate(1.5deg)}}
+@keyframes swim{50%{transform:translate(-4%,4%)}}
+.totals{display:grid;grid-template-columns:1fr 1fr 1.08fr 1fr;padding:26px 0 30px;border-block:1px solid var(--line)}
+.total{display:flex;justify-content:center;align-items:center;gap:17px;flex-direction:column;line-height:1.28;position:relative}
+.total+.total:before{position:absolute;top:10%;bottom:9%;left:0;width:1px;background:var(--line);content:""}
+.total span{font-size:14px;color:var(--light);letter-spacing:.05em}
+.total strong{font:400 clamp(30px,3.2vw,41px)/1.05 Georgia;letter-spacing:-.025em;transition:color .22s}
+.total:hover strong{color:var(--red)}
+.total em{font:400 14px/1.4 var(--serif);margin-left:9px;color:var(--body)}
+.duet{display:grid;grid-template-columns:1fr 1fr;gap:9%;margin:48px 0}
+.duet .bar{margin:0 0 13px}
+.duet h2{letter-spacing:.055em}
+.line-item,.wish-row{display:flex;align-items:center;gap:13px}
+.line-item{padding:16px 0;flex:1;justify-content:space-between;border-bottom:1px solid var(--line);min-width:0}
+.line-item small{flex:none;font-size:14px;color:var(--light)}
+.almanac{display:flex;align-items:center;justify-content:center;gap:18px;background:#eef5f7;padding:26px;border-radius:16px}
+.almanac span{font:500 22px var(--serif)}
+.almanac small{font-size:14px;border-left:1px solid #b4cbd1;padding-left:18px}
+.ribbon{display:flex;gap:22px;align-items:center;margin:-12px 0 28px}
+.ribbon .sub-button{color:#40647a}
+.ribbon .sub-button:hover{color:var(--red)}
+.ribbon .ico{width:17px;height:17px}
+.bunny{display:block;height:auto}
+.date-pick{gap:9px;min-height:40px}
+.date-pick .bunny{width:34px;border-radius:31%;transform:rotate(-7deg);transition:transform .22s ease}
+.date-pick:is(:hover,:focus-visible) .bunny{transform:translateY(-2px) rotate(5deg)}
+.pick{text-align:center;padding:4px 0 12px}
+.pick .bunny{width:clamp(110px,21dvh,156px);border-radius:16%;margin:4px auto 20px}
+.pick h3{font-size:26px;margin:8px 0}
+.pick .actions{justify-content:center;margin-top:23px}
+.readonly-mark{display:none}
+.card-title{margin:4px 0 0}
+.card-title h3{font-size:21px}
+.grid{gap:16px}
+.card{gap:9px;padding:23px 25px}
+.card .tag{font-size:13px;letter-spacing:.03em}
+.card:hover{border-color:#b7cbd4}
+.card.picked{border-color:#e8a071;box-shadow:0 0 0 3px var(--peach)}
+.plan-progress{padding:19px 0;border-width:1px 0;background:none;border-radius:0;--fill:#77a6be}
+.plan-progress progress{height:6px}
+.filters .chip{border-radius:30px;padding:6px 13px}
+.filters .chips{gap:9px}
+.filters .chip:not(.active) b{color:#627686}
+.filters .chip.active{background:#e9f2f6;color:var(--ink);border-color:#e9f2f6}
+.filters .chip.active b{color:#395e72}
+
+
+/* 时光 */
+.time-layout{display:grid;grid-template-columns:minmax(0,1fr) 247px;gap:8%;align-items:start}
+.journal>.filters>.chips{display:none}
+.journal .filters{display:flex;flex-direction:column-reverse;border-bottom:1px solid var(--line);gap:13px;padding:0 0 17px}
+.ribbon .actions{margin-left:auto;gap:18px}
+.journal .ribbon{margin:0 0 21px}
+.shelf-tools{padding-top:0}
+.shelf-tools small{font-size:13px;white-space:nowrap}
+.shelf-tools select,.topic-select select,.leaf-pages select{background:transparent}
+.context{position:sticky;top:115px;align-self:start}
+.directory{border-left:1px solid var(--line);padding:0 0 0 25px}
+.directory h3{margin:0 0 16px 12px;font-size:21px}
+.index-link{display:flex;align-items:center;justify-content:space-between;border-radius:10px;padding:10px 14px;font-size:15px;color:var(--body)}
+.index-link strong{font-size:14px;font-weight:500;color:#607788}
+.index-link:hover{background:#f1f5f6}
+.index-link.chosen{color:var(--ink);font-weight:600;background:#eaf3f6}
+.index-link.chosen strong{color:var(--ink)}
+.side-clock{text-align:center;margin:32px 0 0 20px}
+.side-clock .minnow{width:65px;transform:rotate(-7deg)}
+.side-clock .clocks{margin-top:12px;justify-content:center;gap:10px;font-size:13px}
+.side-clock .clocks .ico{display:none}
+.stream{position:relative;padding-left:25px;margin-top:30px}
+.stream:before{content:"";position:absolute;top:16px;bottom:13px;left:4px;width:1px;background:var(--line)}
+.month{display:flex;gap:13px;align-items:center;position:relative;margin:32px 0 3px}
+.month:first-child{margin-top:0}
+.month h2{font:560 23px/1.5 var(--serif)}
+.month i,.node{position:absolute;left:-25px;top:13px;width:9px;height:9px;border-radius:50%;background:#e48a52;box-shadow:0 0 0 5px var(--ground)}
+.node{top:35px;left:-24px;width:7px;height:7px;background:#a8c3d0}
+.moment-content{position:relative;padding:23px 75px 23px 0;border-bottom:1px solid var(--line)}
+.moment-content>.between{position:absolute;right:0;top:23px;gap:14px;height:30px}
+.moment-content .order{font-size:13px;color:var(--light);font-weight:400;letter-spacing:.02em}
+.moment-content .actions:empty{display:none}
+.moment-content .icon-button{margin-right:-5px}
+.moment-row h3{font-size:21px;letter-spacing:.02em;margin:0 0 6px}
+.moment.picked .node{background:#e48a52}
+.moment.picked h3,.moment.picked .order{color:var(--red)}
+.dense .moment-content{padding-block:16px}
+.dense h3{font-size:18px;margin:0}
+.dense .moment-content>.between{top:13px}
+.dense .node{top:25px}
+.dense p,.dense .order{display:none}
+
+.calendar-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:4%;align-items:start}
+.headline:has([data-action="date-add"]) .actions{white-space:nowrap}
+.headline [data-action="date-add"]{gap:6px}
+.headline [data-action="date-add"] .ico{width:16px}
+#editor:has(#date-heading) :is(input:not([type=checkbox]),textarea){width:100%;font-size:16px;min-height:45px}
+#editor:has(#date-heading) .row{align-items:center;gap:10px;width:fit-content;cursor:pointer}
+#editor input[name="yearly"]{width:18px;height:18px;accent-color:var(--deep);margin:0}
+#editor [data-action="date-remove"]{margin-right:auto;color:var(--red);padding:9px 0}
+#editor:has(#date-heading) .muted{font-size:14px}
+.dates,.city-card{padding:28px}
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:6px 4px;margin:22px 0}
+.month-grid small{padding:10px 0;color:#55734b;font-size:15px}
+.day{display:grid;place-items:center;height:56px;position:relative;font:19px Georgia;border:1px solid transparent;border-radius:11px}
+.day.special{background:#fbebe4;color:#b34934}
+.day .ico{position:absolute;bottom:4px;right:8%;width:14px;fill:#ce7759;color:#ce7759}
+.day.today{border-color:#b44f32}
+.day.chosen,.day:hover{background:var(--deep);color:white}
+.agenda{border-top:1px dashed #d6cfbb;padding:20px 0 0}
+.agenda h3{margin:5px 0 9px}
+.agenda article+article{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.agenda p{white-space:pre-wrap;color:var(--body)}
+.agenda .free-day{margin-top:6px}
+.anniversary-actions{display:flex;align-items:center;gap:16px;margin-top:10px}
+.anniversary-actions .sub-button{padding:5px 0}
+.past-dates{margin-top:16px}
+.past-dates summary{font-size:15px;color:var(--body);cursor:pointer}
+.agenda .text-link{margin:10px 18px 0 0}
+.upcoming h2{margin-top:6px}
+.date-card{display:flex;position:relative;align-items:center;justify-content:space-between;gap:10px;padding:20px 3px;border-bottom:1px dashed #d6cfbb}
+.date-card h3{font-size:18px;margin-bottom:6px}
+.date-card b{font-size:15px;white-space:nowrap;color:var(--red)}
+.date-card:hover{color:var(--red)}
+.city-card{margin-top:20px}
+.city-card .clocks{gap:23px;margin-bottom:7px;font-size:16px;flex-wrap:wrap}
+
+
+/* Letterbox and original pages */
+.postbox{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;isolation:isolate}
+.salute{margin-bottom:16px}
+.postbox p{color:var(--body);font-size:14px;margin-top:15px}
+.postbox h1{font:600 clamp(26px,7.4vw,44px)/1.35 var(--hand);text-wrap:balance}
+.envelope{width:min(450px,82vw);aspect-ratio:1.63;position:relative;display:block;border-radius:7px;background:#ddb289;box-shadow:0 16px 28px #854d2336,0 1px 4px #8d683c66;margin:52px 0 44px;transform:rotate(-3deg);transition:transform .4s;perspective:920px}
+.envelope:hover{transform:rotate(-1deg) translateY(-3px)}
+.enclosed{position:absolute;background:#fffef8;inset:5% 6%;border-radius:3px;border:1px solid #d8cfb6;padding-top:2%;font:18px var(--hand);transition:transform .5s}
+.fold,.fold:before,.fold:after,.flap{position:absolute;inset:0;display:block;border-radius:6px}
+.fold{background:linear-gradient(90deg,#f4d3aa,#ffe7c8);clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.fold:after{content:"";background:linear-gradient(#f1c499,#fff0d4);clip-path:polygon(0 100%,50% 43%,100% 100%)}
+.flap{background:linear-gradient(#ffe9ca,#f7d3a5);clip-path:polygon(0 0,100% 0,53% 60%,50% 61%,47% 60%);transition:transform .45s ease-out;transform-origin:top}
+.wax{position:absolute;top:54%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:16%;aspect-ratio:1;background:var(--paper);border:1px solid #f1e4d5;border-radius:50%;box-shadow:0 2px 4px #8542241f}
+.wax .minnow{width:74%;transform:rotate(9deg)}
+.bunny-stamp{position:absolute;right:5%;top:8%;width:17%;aspect-ratio:1;transform:rotate(8deg);filter:drop-shadow(0 1px 1px #60331c33)}
+.bunny-stamp:before{content:"";position:absolute;inset:0;background:#fffcf3;mask:radial-gradient(circle at 50% 50%,transparent 29%,#000 32%) 50% 50% / 10% 10%,linear-gradient(#000,#000) center/90% 90% no-repeat}
+.bunny-stamp .bunny{position:relative;width:80%;margin:10%;border-radius:2%}
+.bunny-stamp:after{content:"";position:absolute;right:71%;top:57%;width:82%;height:26%;border-block:1px solid currentColor;color:#232c4b69;background:linear-gradient(currentColor,currentColor) center / 100% 1px no-repeat;transform:rotate(-16deg) skewX(-12deg);border-radius:46% 10%}
+.envelope b{position:absolute;bottom:9%;left:8%;font:italic clamp(22px,2vw,29px) Georgia;color:#795236}
+@media(hover:hover){.envelope:hover .enclosed{transform:translateY(-16%)}.envelope:hover .flap{transform:rotateX(40deg)}}
+main:has(.letter-view){padding:10px 0 25px}
+.letter-view{max-width:960px;margin:auto}
+.page-tools,.page-foot{display:flex;align-items:center;justify-content:center;gap:14px}
+.page-tools{justify-content:space-between;min-height:43px;margin:0 auto 7px;max-width:670px}
+.paper-window{height:max(385px,calc(100dvh - 228px));margin:auto;overflow:auto;scrollbar-width:thin;touch-action:pan-y pinch-zoom}
+.letter-page{display:block;width:auto;height:100%;max-width:100%;object-fit:contain;margin:auto;cursor:zoom-in;animation:unfold .45s ease-out}
+.paper-window.zoomed{touch-action:auto}
+.zoomed .letter-page{height:auto;width:max(850px,125%);max-width:none;cursor:zoom-out;animation:none}
+.page-foot{margin-top:14px}
+@keyframes unfold{from{opacity:.25;transform:perspective(800px) rotateX(-12deg) scale(.96)}to{opacity:1;transform:none}}
+/* Numbers & the year in stories */
+.rank:not(.metric-row){grid-template-columns:20px 66px minmax(0,1fr) 44px 14px}
+.year-link{display:flex;justify-content:flex-end;margin:8px 0 12px}
+.year-link .text-link{color:var(--red)}
+#trend{display:flex;flex-direction:column}
+.trend-hint{margin:8px 0;font-size:14px;color:var(--body)}
+.periods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;gap:2%;margin:auto 0}
+.period{display:flex;align-items:center;flex-direction:column;gap:7px;padding:14px 0;white-space:nowrap}
+.period b{font:500 clamp(15px,3.85vw,19px) Georgia}
+.period svg{display:block;width:min(100%,86px);height:206px;fill:#8aa4bd}
+.period:last-child svg{fill:#d58061}
+.period span{font-size:14px}
+.period:hover{background:#f8f5eb;border-radius:8px}
+.period:hover svg{fill:var(--deep)}
+.year-intro,.year-end{text-align:center;margin:10px auto 40px}
+.year-intro h1{font-size:clamp(32px,4vw,50px)}
+.year-intro p{font:400 18px/1.7 var(--hand);margin-top:10px}
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:30px 3%}
+.chapter{display:flex;align-items:center;gap:24px}
+.chapter small{color:var(--red);font-size:15px}
+.chapter h2{font:600 23px/1.5 var(--hand);margin:4px 0 8px}
+.chapter:hover h2{color:var(--red)}
+.chapter p,.year-end p{line-height:1.86;color:var(--body)}
+.year-end{max-width:620px;margin:46px auto 0;padding-top:28px;border-top:1px solid var(--line)}
+.year-end p{margin:18px 0}
+.year-end .actions{justify-content:center}
+
+
+
+
+.chapter{padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.chapters{gap:0 6%}
+.chapter h2{font:550 22px/1.6 var(--serif)}
+.year-intro .minnow{margin-bottom:9px;width:67px}
+.year-link .text-link{font-size:15px}
+@media(max-width:1060px){
+ .rail{height:72px}
+ .wrap{width:92%}
+ nav{gap:21px}
+ .tools{gap:6px}
+ .tools span{display:none}
+ #music-toggle{padding:0}
+ .time-layout{grid-template-columns:1fr}
+ .context{display:none}
+ .journal>.filters>.chips{display:flex;order:2;gap:7px}
+ .journal .chip{padding-inline:12px}
+ .intro{padding:35px 0;grid-template-columns:49% 51%}
+ .intro h1{font-size:56px}
+ .duet{gap:7%}
+ .calendar-layout{gap:24px;grid-template-columns:1.32fr 1fr}
+}
+@media(max-width:850px){
+ .brand span{font-size:19px}
+ .brand{gap:7px}
+ .brand .minnow{width:36px}
+ nav{gap:18px}
+ .time-layout{display:block}
+ .intro h1{font-size:49px}
+ .intro .actions{gap:12px}
+ .intro .btn,.intro .outline{font-size:14px;padding:10px 18px}
+ .calendar-layout{grid-template-columns:1fr}
+ .figures .meter{padding:12px}
+}
+
+
+@media(max-width:710px){
+ .wrap{width:90%}
+ .rail{grid-template-columns:1fr auto;height:auto;gap:0}
+ .brand,.tools{margin:9px 0 2px}
+ .tools .search-btn,.tools #bring{padding:4px;height:34px;min-height:34px}
+ .brand span{font-size:19px}
+ .rail nav{display:grid;grid-template-columns:repeat(6,1fr);gap:0;grid-row:2;grid-column:1/-1;height:43px}
+ .nav-link{justify-content:center;font-size:15px;padding-bottom:6px}
+ .nav-link.sel:after{bottom:4px}
+ main{padding:29px 0 36px}
+ .headline{margin-bottom:24px}
+ .headline h1{font-size:29px}
+ .headline p{font-size:15px;margin-top:4px}
+ .headline:not(:has(.select,[data-action="new"])) .actions{margin-top:0}
+ .headline:has(.actions>a){flex-direction:row}
+ .headline .btn,.headline .outline{font-size:14px;padding:8px 13px}
+ .intro{display:flex;flex-direction:column;text-align:center;align-items:center;padding:33px 0 15px}
+ .intro-copy{padding:0}
+ .intro h1{font-size:clamp(45px,13vw,57px);margin:6px 0 9px}
+ .intro .actions,.intro .clocks{justify-content:center}
+ .intro .actions{margin:20px 0 17px}
+ .intro .btn,.intro .outline{padding:9px 18px;min-height:42px}
+ .clocks{font-size:14px}
+ .since{font-size:12px}
+ .fish-friends{width:min(78vw,334px);margin:24px 0 14px}
+ .totals{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}
+ .total{padding:17px 0;gap:8px}
+ .total strong{font-size:29px}
+ .total em{margin-left:6px}
+ .total:nth-child(even):before{top:22%;bottom:22%}
+ .total:nth-child(odd):before{display:none}
+ .total:nth-child(n+3){border-top:1px solid var(--line)}
+ .total span{font-size:14px}
+ .duet{display:block;margin:30px 0}
+ .duet h2,.bar h2{font-size:21px}
+ .duet .bar{margin-bottom:4px}
+ .date-pick .bunny{width:31px}
+ .duet section+section{margin-top:33px}
+ .line-item{padding:14px 0}
+ .almanac{padding:19px 10px;gap:11px}
+ .almanac span{font-size:18px}
+ .almanac small{padding-left:11px}
+ .ribbon{margin:-10px 0 22px}
+ .journal .ribbon{gap:11px;flex-wrap:wrap;justify-content:space-between}
+ .journal .ribbon .actions{gap:12px}
+ .journal .ribbon .ico{display:none}
+ .journal .filters{gap:17px}
+ .journal .filters .chip,.filters .chip{padding:6px 10px;font-size:14px;gap:5px}
+ .filters .chip b{font-size:12px}
+ .modebar{padding:0;border:none}
+ .stream{padding-left:19px;margin-top:24px}
+ .month{margin:26px 0 4px}
+ .month h2{font-size:21px}
+ .month i{left:-19px;top:11px}
+ .node{left:-18px;top:31px}
+ .moment-content{padding:19px 0}
+ .moment-content>.between{top:18px;gap:7px}
+ .moment-content h3{font-size:20px;margin-right:78px;line-height:1.5}
+ .moment-content p{font-size:16px}
+ .reading .moment-content h3{margin-right:43px}
+ .dense h3{font-size:17px;margin-right:35px}
+ .dense .node{top:25px}
+ .dense .moment-content>.between{top:13px}
+ .grid .card{padding:17px}
+ .plan-progress{gap:11px;margin-bottom:18px}
+ .card-title h3{font-size:20px}
+ .dates,.city-card{padding:16px;min-width:0}
+ .headline:has([data-action="date-add"]){display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 6px}
+ .headline:has([data-action="date-add"])>div:first-child{display:contents}
+ .headline:has([data-action="date-add"]) p{grid-column:1/-1;grid-row:2}
+ .headline:has([data-action="date-add"]) .actions{grid-row:1;grid-column:2}
+ .headline:has([data-action="date-add"]) .outline{border:none;padding-inline:4px}
+ .day{height:46px}
+ .day .ico{width:11px;bottom:0}
+ .city-card .clocks{font-size:14px}
+ .agenda{margin-top:12px}
+ .agenda .month-stories{display:block}
+ .postbox{min-height:67dvh}
+ .envelope b{font-size:21px}
+ .paper-window{height:min(120vw,calc(100dvh - 236px));min-height:290px}
+ .paper-window.zoomed{height:calc(100dvh - 236px);max-height:none}
+ .page-tools{font-size:14px}
+ .rank:not(.metric-row){gap:8px;grid-template-columns:17px 58px minmax(0,1fr) 40px 14px}
+ .periods{margin:0 -5px 4px;gap:3px}
+ .period span{font-size:14px}
+ .period svg{height:137px}
+ .chapters{display:block}
+ .chapter{padding:22px 0}
+ .chapter h2{font-size:20px}
+ .year-intro{margin:24px 0}
+ .year-end .actions{flex-wrap:wrap}
+ footer{font-size:12px}
+}
+@media(max-width:375px){
+ .journal .ribbon .sub-button{font-size:13px}
+ .journal .ribbon{gap:6px}
+ .journal .ribbon .actions{gap:8px}
+ .figures .meter{padding:13px 10px}
+ .ribbon{gap:11px}
+ .almanac{gap:8px}
+ .almanac small{font-size:13px}
+ .plan-progress>div{gap:5px}
+ .plan-progress strong{font-size:20px}
+}
+@media(max-width:400px){
+ .headline:has([data-action="date-add"]) .btn{padding-inline:10px}
+ .headline:has([data-action="date-add"]) h1{font-size:25px;letter-spacing:0}
+}
+@media(max-width:355px){
+ .headline:has([data-action="date-add"]) .btn .ico{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+</style>
   <link rel="icon" type="image/svg+xml" href="./fish-mark.svg">
-  <script src="./metrics.js?v=f723cc8ad68a" defer></script>
-  <script src="./journal.js?v=fd921202db78" defer></script>
-  <script src="./insights.js?v=eb6d53a2cdae" defer></script>
-  <script src="./anniversaries.js?v=74cd5c9cb4a2" defer></script>
-  <script src="./keepsakes.js?v=7fe16d3e0d69" defer></script>
-  <script src="./app.js?v=526e9ea86e81" defer></script>
+  
+  
+  
+  
+  
+  
 </head>
 <body>
   <header class="mast">
@@ -52,5 +768,936 @@
   </dialog>
   <dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
   <div id="toast" role="status"></div>
+<script type="application/json" id="journal-data">{"timeline":[{"title":"前桌和后桌","note":"她和妈妈说起他时，用的是那个坐在自己后面、字写得很好看的男生。","group":"高中时","theme":"校园"},{"title":"森林公园","note":"一起去森林公园捡过垃圾。许多年后聊起这件事，又多了一个吃可爱多的约定。","group":"高中时","theme":"校园"},{"title":"每一年的新年快乐","note":"很久不讲话的时候，两个人还保留着过年互相问候的习惯。","group":"毕业以后","theme":"心事"},{"title":"攒了四年的话","note":"重新聊起来，一晚上交换了好多近况。那时还以为，是四年没见才有这么多话。","group":"2026 年 9 月","theme":"日常"},{"title":"声音里的细节","note":"她听出了他刚睡醒时，声音和别的时候不太一样。","group":"2026 年 9 月","theme":"心事"},{"title":"在人声里走神","note":"和一桌人吃饭聊天，心思却时不时飘到了另一个人身上。","group":"2026 年 10 月","theme":"心事"},{"title":"喜欢要说出口","note":"两个人聊起各自从什么时候开始喜欢对方。还有两个之前没肯说的梦。","group":"2026 年 10 月","theme":"心事"},{"title":"在一起了","note":"2026 年 11 月 6 日，我们在一起了。后来聊起满一个月时，连还差几个小时都记得。","group":"2026 年 11 月","theme":"心事"},{"title":"可以改变主意","note":"都盼着见面，也愿意给对方留出重新考虑的余地。","group":"2026 年 12 月","theme":"心事"},{"title":"地铁上的一杯茶","note":"堵车的雨天，话题从早高峰转到了邻座爷爷的陶瓷茶杯。","group":"2026 年 12 月","theme":"日常"},{"title":"苏州还欠一场雪","note":"如果睡醒后满世界都是白的，那就原谅这个又冷又爱下雨的冬天。","group":"2026 年 12 月","theme":"日常"},{"title":"照旧互道新年快乐","note":"今年多了一封信，保留节目照旧。","group":"2026 年 12 月","theme":"心事"},{"title":"后桌的字","note":"说他讲话像念诗，话锋一转，又想起了他给她写过的书法。","group":"高中时","theme":"校园"},{"title":"迟了几年的答案","note":"说起森林公园那天，她顺便问了一句，那时候就喜欢她吗？他答得倒快。","group":"高中时","theme":"心事"},{"title":"上大学以后见过吗","note":"两个人努力往回想，见面的事没想出来，倒想起了一通旧电话。","group":"毕业以后","theme":"校园"},{"title":"复试前的好消息","note":"排名出来，第四名。先道了喜，又研究起复试结束以后能有几天出去玩。","group":"毕业以后","theme":"校园"},{"title":"一份夜市指南","note":"她想去大学夜市。他打完游戏列了一串店名，连炒面里要拼饼丝都交代了。","group":"毕业以后","theme":"吃喝"},{"title":"才减了两天","note":"夜市几点最热闹已经问清楚了，才想起减脂这件事刚开始两天。","group":"毕业以后","theme":"吃喝"},{"title":"雅思过来人","note":"从考点聊到模考，最后推荐了一个对答案方便的工具。考过的人宣布再也不考了。","group":"毕业以后","theme":"校园"},{"title":"找错了游泳馆","note":"原本想着开学能去大学游泳，问了一圈，发现泳池在另一个校区。","group":"毕业以后","theme":"校园"},{"title":"消息和朋友圈撞车","note":"刚打算问他到没到美国，朋友圈里就有了答案。消息还在编辑框里。","group":"2026 年 9 月","theme":"日常"},{"title":"再飞十一个小时","note":"刚下飞机就说想回家。她一算，再坐十一个小时就行，连接机都肯包。","group":"2026 年 9 月","theme":"旅行"},{"title":"一万零六百二十八公里","note":"定位一发，地图报出两地的距离。她说这就开车出发，油门已经踩到底了。","group":"2026 年 9 月","theme":"旅行"},{"title":"导游先上岗了","note":"还在说有没有机会去美国，行程已经排到了奥兰多和纽约。","group":"2026 年 9 月","theme":"旅行"},{"title":"开会也能顺道见面","note":"聊着聊着，论文多了一个盼头。要是能去美国参会，就可以去找他玩了。","group":"2026 年 9 月","theme":"校园"},{"title":"四个字母的校名","note":"这回把学校的中文全名重新念了一遍，说要好好记住。","group":"2026 年 9 月","theme":"校园"},{"title":"生日抢答","note":"本以为对方也记不住，谁知生日一下就被答了出来。","group":"2026 年 9 月","theme":"心事"},{"title":"都没看见富士山","note":"问起日本那趟旅行，两个人的运气居然一样。好在还有一个让人念念不忘的江之岛。","group":"2026 年 9 月","theme":"旅行"},{"title":"互相打卡吗","note":"一个已经连练四天，一个刚好想找人打卡。两个人就这么成了隔着海的健身搭子。","group":"2026 年 9 月","theme":"运动"},{"title":"同时冒出来的哇","note":"还没说完自己打算用哪个字表示惊讶，对面已经把那个字打出来了。","group":"2026 年 9 月","theme":"日常"},{"title":"翻到大学第一年","note":"翻出几年前的对话，两个人对着那些断断续续的消息，慢慢把当时的事想了起来。","group":"2026 年 9 月","theme":"心事"},{"title":"声音也会长大","note":"新发的语音和以前的声音放在一起听，隔了这几年，真的听出了变化。","group":"2026 年 9 月","theme":"心事"},{"title":"两片网球场","note":"一说起想学网球，连去哪里打都想好了。大学有两片场地，缺的是个球友。","group":"2026 年 9 月","theme":"运动"},{"title":"加州的小江之岛","note":"校园打卡的照片发过去，聊天里就给这片海起了个熟悉的名字。","group":"2026 年 9 月","theme":"旅行"},{"title":"回头看聊到多晚","note":"一个先去翻上周聊得最晚的那天，过了一会儿，另一个也去翻了。","group":"2026 年 9 月","theme":"心事"},{"title":"没喝出来的坚果味","note":"从日常喝的奶茶一路聊到香草新品，最后的品鉴意见是：坚果味没找到。","group":"2026 年 9 月","theme":"吃喝"},{"title":"看得出变化吗","note":"讨论健身照能不能看出变化，才想起来，两个人已经四年多没见过面了。","group":"2026 年 9 月","theme":"运动"},{"title":"一部剧勾起的纽约","note":"聊起《神烦警探》，还没把剧情聊完，就有人想去纽约闯一闯了。","group":"2026 年 9 月","theme":"影音"},{"title":"南京的下一次","note":"这回是去南京参加聚餐，下一次就可以等梧桐叶落了。","group":"2026 年 9 月","theme":"旅行"},{"title":"数学只赢了一分","note":"她把两科的满分也报了一遍，才听懂数学只比英语高一分有多好笑。","group":"2026 年 9 月","theme":"校园"},{"title":"露馅的中秋礼物","note":"自己的快递居然出现在对方手机上。惊喜没藏住，倒是先聊起了隔海共赏一轮月亮。","group":"2026 年 9 月","theme":"日常"},{"title":"回去要玩什么桌游","note":"一个先猜剧本杀，另一个马上纠正，是一夜狼人杀。","group":"2026 年 9 月","theme":"游戏"},{"title":"歌单里也有交集","note":"随口问了一句这些歌是不是都听，越聊越起劲，一直聊到了哪场现场最过瘾。","group":"2026 年 9 月","theme":"影音"},{"title":"一道菜都不落下","note":"说是昆山最好吃的东北菜，得把每一道都拍给对方看，才算展示了实力。","group":"2026 年 9 月","theme":"吃喝"},{"title":"三小时的再见","note":"飞机还没起飞，落地时对方睡没睡、这几个小时要不要好好吃饭，都提前说了一遍。","group":"2026 年 10 月","theme":"心事"},{"title":"火山灰面膜","note":"去看火山得把脸遮好。要是不遮，回来大概就能免费做一次灰扑扑的面膜了。","group":"2026 年 10 月","theme":"旅行"},{"title":"日出还要等两小时","note":"坐吉普车到山上，天还黑着。说是五点才日出，隔着手机也听得出冷。","group":"2026 年 10 月","theme":"旅行"},{"title":"骑马上山","note":"原本还在算空腹走这么远要消耗多少体力，下一条消息改成了骑马上火山。","group":"2026 年 10 月","theme":"旅行"},{"title":"漂亮的地方再给你看","note":"刚到巴厘岛，先聊酒店和路上见到的小供盘，好看的风景留着一会儿再发。","group":"2026 年 10 月","theme":"旅行"},{"title":"海有多蓝","note":"前些天才聊过江之岛，这回看着印尼的海，忍不住把两处海水的颜色比了一遍。","group":"2026 年 10 月","theme":"旅行"},{"title":"无人岛上捉迷藏","note":"聊到要不要在印尼当岛主，话越说越远，两个人都快把岛上第一项活动安排好了。","group":"2026 年 10 月","theme":"游戏"},{"title":"没有时差也要倒时差","note":"从巴厘岛回来一直睡不着，刚想归咎于时差，就被提醒两地的钟根本不用调。","group":"2026 年 10 月","theme":"日常"},{"title":"圣诞节预约成功","note":"离节日还有好一阵，已经有人来订那一天了。对面也痛快，马上给了回执。","group":"2026 年 10 月","theme":"心事"},{"title":"冬瓜汤里的一点虾米","note":"上一句还在聊保加利亚深蹲，下一句突然问起小学喝过的冬瓜汤。","group":"2026 年 10 月","theme":"吃喝"},{"title":"想一起逛个超市","note":"聊着聊着，最想一起做的事变成了逛超市。连去哪一家都接得很自然。","group":"2026 年 10 月","theme":"心事"},{"title":"湖边的那场梦","note":"湖里有水草，穿着外套也嫌冷。梦里两个人还聊了《哈利·波特》，醒来想重看了。","group":"2026 年 10 月","theme":"影音"},{"title":"最远的两个地方","note":"一个把澳洲加进旅行计划，另一个要确认，就算隔得再远也会来找自己玩吗？","group":"2026 年 10 月","theme":"旅行"},{"title":"隔着海下战书","note":"饭还没吃完，抓大鹅的挑战就来了。等回去再分个高下。","group":"2026 年 10 月","theme":"游戏"},{"title":"照片拿在手里","note":"帮忙看相机时，话题落到了拍立得。照片洗出来拿在手里，确实又是另一种感觉。","group":"2026 年 10 月","theme":"日常"},{"title":"冰箱只有两面能贴","note":"说好下次要看看收藏，接着才知道，家里那台冰箱能贴东西的地方实在有限。","group":"2026 年 10 月","theme":"日常"},{"title":"还以为要点奶茶","note":"后来复盘那通电话，两个人各执一词。一个觉得开口就被听出来了，一个以为要喝奶茶。","group":"2026 年 10 月","theme":"心事"},{"title":"原来梦里已经在一起","note":"连着两天都说梦到了对方，问梦见什么却不肯讲。谜底等到互相说了喜欢才揭开。","group":"2026 年 10 月","theme":"心事"},{"title":"十月十二日","note":"后来她把确定自己心意的日子说得很准，连几月几日都记得。","group":"2026 年 10 月","theme":"心事"},{"title":"谁更喜欢谁一点","note":"刚把喜欢说明白，就有人认真估量了一下，觉得眼下大概是自己更喜欢对方一点。","group":"2026 年 10 月","theme":"心事"},{"title":"大学时也做过的梦","note":"原来那些不怎么联系的日子里，也有过在梦里见面的事。说出来才觉得有点不可思议。","group":"毕业以后","theme":"心事"},{"title":"电话打来之前","note":"怕打扰，怕人家不想一起玩。问清楚才发现，最想找的那个人也正想找自己。","group":"2026 年 10 月","theme":"心事"},{"title":"等来的游泳教练","note":"一个说小时候没学会游泳，另一个主动认领了教练的差事。早就等着这句话了。","group":"2026 年 10 月","theme":"运动"},{"title":"各自的心流","note":"一个修起图来就忘了时间，另一个想了想，上回这么专注还是在抓大鹅。","group":"2026 年 10 月","theme":"游戏"},{"title":"晚自习后的瘦肉丸","note":"天开始冷了。第一次吃到热乎乎的瘦肉丸，香得连舍友也坐不住了。","group":"2026 年 10 月","theme":"吃喝"},{"title":"一条路安排明白","note":"回昆山吃什么？从阿芳到糖水，再到最喜欢的那家店，几步路就能走完一整份菜单。","group":"2026 年 10 月","theme":"吃喝"},{"title":"健身餐里的语病","note":"刚郑重介绍完自己做的高蛋白健身餐，就被挑出了一个毛病：好吃和美味，重复了。","group":"2026 年 10 月","theme":"吃喝"},{"title":"刚洗了头就下雨","note":"门一开雨就来了。对面先想起的是刚洗好的头发，还有那段要骑车的路。","group":"2026 年 10 月","theme":"日常"},{"title":"比自己拆礼物还开心","note":"礼物不大，送的人却一直等着看收礼物的反应。连盒子上的蝴蝶结也聊了半天。","group":"2026 年 11 月","theme":"心事"},{"title":"无声的自习室","note":"说要一起学习，办法是开着视频。临开场才发现忘了带耳机，临时加了一条纪律：不许讲话。","group":"2026 年 11 月","theme":"校园"},{"title":"今晚谁来当 DJ","note":"想一起听歌。两个人把放歌的机会让来让去，都更想听对方挑的那首。","group":"2026 年 11 月","theme":"影音"},{"title":"电话一挂就告诉了舍友","note":"才挂断电话，谈恋爱的消息就已经忍不住先跟舍友分享了。","group":"2026 年 11 月","theme":"心事"},{"title":"浴室里的备忘录","note":"洗澡时有一肚子话要讲，晾完毛巾、吹完头发就忘光。这次终于记住了一件：宿舍的水压。","group":"2026 年 11 月","theme":"日常"},{"title":"梦里又回了高中母校","note":"梦里回学校找对方吃饭，剧情一转，居然又到了音乐节的舞台上。","group":"2026 年 11 月","theme":"校园"},{"title":"合照的摄影师","note":"看着朋友的合照，羡慕得也想拍一张。结果那张照片的摄影师就在聊天框的另一头。","group":"2026 年 11 月","theme":"日常"},{"title":"先把厨房装好","note":"还没坐到同一块屏幕前，《胡闹厨房》已经装好了。接下来就差把两只手柄凑齐。","group":"2026 年 11 月","theme":"游戏"},{"title":"见不到的这段时间","note":"聊到等待有多难熬，也聊到下次见面的时候，两个人应该都会比现在厉害一点。","group":"2026 年 11 月","theme":"心事"},{"title":"不吃姜，喝干姜美式","note":"还特意去确认了一遍，真是生姜味。说不清到底怎么好喝，干脆下次一起试。","group":"2026 年 11 月","theme":"吃喝"},{"title":"多问了一句的晚安","note":"晚安说到一半，第一次直接问起爱不爱。等到回答，才又补了一句好梦。","group":"2026 年 11 月","theme":"心事"},{"title":"两边的音量","note":"一边的宿舍安安静静，另一边看比赛已经快喊哑了。下次要坐在一起看。","group":"2026 年 11 月","theme":"游戏"},{"title":"隔天就去练","note":"给自己定了个隔天去一次的规矩，又给对方安排了一个监督的差事。","group":"2026 年 11 月","theme":"运动"},{"title":"撞了文案","note":"随口提到的一句歌词，偏偏是另一个人原本想留着官宣的那句。","group":"2026 年 11 月","theme":"影音"},{"title":"一个人的旁听席","note":"听说要做汇报，屏幕那头先报了名。找间空教室，打开视频，准备到哪儿就讲到哪儿。","group":"2026 年 11 月","theme":"校园"},{"title":"只犹豫了五分钟","note":"再回去看时已经售罄。还没来得及想别的办法，明天就多了个人帮忙抢。","group":"2026 年 11 月","theme":"日常"},{"title":"交换一下分工","note":"一个愿意代上课，另一个自告奋勇代打炉石。这份分工听起来都挺满意。","group":"2026 年 11 月","theme":"游戏"},{"title":"蘑菇头时期的自拍","note":"先挑了一张在新加坡拍的蘑菇头自拍。手机里剩下那些没发出来的，等见面再看。","group":"2026 年 11 月","theme":"日常"},{"title":"都想拍给对方的月亮","note":"照片里已经很大了，肉眼看还要大。聊着才知道，前一天另一个人也想拍一张发过来。","group":"2026 年 11 月","theme":"日常"},{"title":"排位首秀","note":"第一次打炉石排位，一口气打了六把，只输一把。还顺带弄懂了青铜不掉星。","group":"2026 年 11 月","theme":"游戏"},{"title":"只有一个人的群","note":"本想照着对方的办法，多建几个群分门别类存东西。学会以后，所有东西还是发进了同一个群。","group":"2026 年 11 月","theme":"日常"},{"title":"攒着见面再讲","note":"有些事情一想到要打那么多字就算了。可要是见了面，那些省下来的话一句也不想省。","group":"2026 年 12 月","theme":"心事"},{"title":"见面前的一个目标","note":"从辅助引体的器械上下来，第一个问题是，等见面时能不能靠自己拉上去一个。","group":"2026 年 12 月","theme":"运动"},{"title":"蛋糕已经在学了","note":"看见别人做的蛋糕，顺口问了句什么时候轮到自己吃。原来对面已经在学了。","group":"2026 年 12 月","theme":"吃喝"},{"title":"先早睡半小时","note":"一下子改掉作息太难，两个人就把第一步定得很小，从两点睡挪到一点半。","group":"2026 年 12 月","theme":"日常"},{"title":"藏不住的圣诞树","note":"很想把圣诞树留着当惊喜，又忍不住先夸给她听。听完当然更想马上看了。","group":"2026 年 12 月","theme":"日常"},{"title":"那就戴手套","note":"一起吃饭能不能帮忙剥虾？两个人还没坐上饭桌，连手套都商量到了。","group":"2026 年 12 月","theme":"吃喝"},{"title":"拼完以后带着走","note":"拼图和积木都有支持者。说到拼豆，倒有个很实在的好处，可以做成随身带的小挂件。","group":"2026 年 12 月","theme":"日常"},{"title":"舍不得写的本子","note":"聊起回去要找的笔记本，才知道以前送的那一本还在书架上，放了这么久，一直没舍得用。","group":"2026 年 12 月","theme":"校园"},{"title":"第一天就是歌友","note":"说起网易云，原来认识的第一天他们就互相关注了。后来，翻对方的歌单也成了习惯。","group":"2026 年 12 月","theme":"影音"},{"title":"临时发型师","note":"把家里的卷发工具一件件数给对方听，顺便把下次做造型的活儿接了下来。","group":"2026 年 12 月","theme":"日常"},{"title":"烤鸡里的蔓越莓","note":"一份烤鸡吃出了惊喜。两个人说下次要一起去品鉴的，正是里面那几颗蔓越莓。","group":"2026 年 12 月","theme":"吃喝"},{"title":"两小时换十分钟","note":"以为今天会提前下课，没想到只上了十分钟。来回花在路上的两小时，完全没料到。","group":"2026 年 12 月","theme":"校园"},{"title":"咖啡只点到店取","note":"给自己想了个出门的办法。先把咖啡点好，再去取，回家路上就可以慢慢喝。","group":"2026 年 12 月","theme":"日常"},{"title":"全体起立","note":"一张炉石截图，前面跟了整排感叹号。隔着时差，照样给对方留了观众席。","group":"2026 年 12 月","theme":"游戏"},{"title":"这件事明天再说","note":"一件特别好笑的事，试着打了几次字还是讲不清。决定先忍一晚，明天再讲。","group":"2026 年 12 月","theme":"日常"},{"title":"袜子也得是两种颜色","note":"粉上衣、绿裤子，脚上还一红一黄。健身房里看见的这身搭配，很快引发了两个人的穿搭讨论。","group":"2026 年 12 月","theme":"运动"},{"title":"刚好缺一份新年礼物","note":"她在三款里挑了很久，终于戴上喜欢的那条珐琅项链。刚才还在发愁送什么的他也有了答案。","group":"2026 年 12 月","theme":"心事"},{"title":"五颗蓝莓","note":"地铁上太渴了，从刚买的蓝莓里悄悄吃了几颗。报给对方时，准确到五颗。","group":"2026 年 12 月","theme":"吃喝"},{"title":"批准权过期了","note":"手机放在一旁充电，等拿回来，想喝奶茶的人已经自己批准了自己，还决定明天再喝。","group":"2026 年 12 月","theme":"日常"},{"title":"没带耳机的远门","note":"忘带耳机，紧接着想起眼镜也没戴。倒也想得开，正好一路和朋友说说话。","group":"2026 年 12 月","theme":"旅行"},{"title":"三天，快三十家店","note":"南昌的攻略一发来，先算了一道除法。照这个吃法，一天得吃十家。","group":"2026 年 12 月","theme":"旅行"},{"title":"一眼认出酒店","note":"猜得太准，刚收下夸奖就忍不住坦白了：答案早写在地图的备注里。","group":"2026 年 12 月","theme":"旅行"},{"title":"冰咖啡的前提","note":"房间里冷得直发抖，早上还是想喝冰咖啡。看来得先换一间暖和的房间。","group":"2026 年 12 月","theme":"吃喝"},{"title":"小公鸡还是小鸭子","note":"让他猜墙上哪一幅是自己画的。他很认真地点评了两幅，换来好长一串笑声。","group":"2026 年 12 月","theme":"日常"},{"title":"从南昌到芝加哥","note":"南昌的旅行地图还在用，另一头已经照着它的样子，做了一份芝加哥的散步路线。","group":"2026 年 12 月","theme":"旅行"},{"title":"闭园前的心算","note":"离停止入园只剩十二分钟，车还有五分钟才到。两个人隔着手机算起了能不能赶上。","group":"2026 年 12 月","theme":"旅行"},{"title":"今天轮到窗户了","note":"前一晚冷得发抖，换房后热得要开窗。刚为这反差笑了两句，窗又关不上了。","group":"2026 年 12 月","theme":"旅行"},{"title":"睡前放两集","note":"最近总觉得还有事没做完，听她的建议找了部剧。用的还是她的网盘，看到第二集就开始夸谢尔顿。","group":"2026 年 12 月","theme":"影音"},{"title":"出门第一秒","note":"刚踏出家门就下雨了。这回还特地解释，真的没夸张，一出去就落了两颗大雨滴。","group":"2026 年 12 月","theme":"日常"},{"title":"周日晚上那杯李若桃","note":"外面风雨交加，窝着玩手机，手边还有他点的李若桃。这个晚上过得格外惬意。","group":"2026 年 12 月","theme":"吃喝"},{"title":"九点半的早饭","note":"两公里堵了快一个小时。她还在路上着急，已经有人算好了咖啡和早饭送到的时间。","group":"2026 年 12 月","theme":"心事"},{"title":"燕麦的唯一贡献","note":"开完三个小时的会，晚饭是牛奶煮燕麦。吃完得出结论，燕麦光顾着吸走好喝的牛奶了。","group":"2026 年 12 月","theme":"吃喝"},{"title":"考过没过都有份","note":"说好两门都过才有奖励，说完自己先改了口。考得怎么样，都一样有。","group":"2026 年 12 月","theme":"心事"},{"title":"已经在一起面对了","note":"她担心问多了会给他添负担，他却觉得，从两个人开始商量的那一刻起，就已经有人在分担了。","group":"2026 年 12 月","theme":"心事"}],"plans":[{"title":"去爬泰山","note":"回国后一起去。日期和路线留着两个人商量。","group":"约好了","theme":"旅行","done":false},{"title":"再去森林公园","note":"这次一起吃可爱多。","group":"约好了","theme":"日常","done":false},{"title":"陪她去做美甲","note":"挑她喜欢的颜色，陪她把下一次指甲做完。","group":"约好了","theme":"日常","done":false},{"title":"行云阁吃饭","note":"试试那几道闭着眼睛也能点的菜。","group":"想一起","theme":"吃喝","done":false},{"title":"去吃那家东南亚菜","note":"她说很正宗，已经加入两个人的吃饭清单。店名待补。","group":"想一起","theme":"吃喝","done":false},{"title":"把那段美剧倒回去","note":"一起再看一次当时隔着屏幕讲不清楚的片段。","group":"想一起","theme":"影音","done":false},{"title":"翻找高中时的笔记本","note":"回去后找找当年的本子，留一页写给她。","group":"想一起","theme":"校园","done":false},{"title":"新加坡环球影城","note":"梦里已经去过一趟，现实里还没有确定行程。","group":"愿望","theme":"旅行","done":false},{"title":"先去澳洲，再去欧洲","note":"聊到驾照时说起的旅行设想，出发时间未定。","group":"愿望","theme":"旅行","done":false},{"title":"去大渔湾看烟花","note":"等高中母校专场再办，两个老同学一起回去看一次。","group":"约好了","theme":"校园","done":false},{"title":"分一杯干姜美式","note":"连不吃姜的人都觉得好喝。这次换另一个人尝一口。","group":"约好了","theme":"吃喝","done":false},{"title":"在大学打网球","note":"校园里有两块球场，刚好凑齐两个想学的人。","group":"约好了","theme":"运动","done":false},{"title":"师惠坊的居酒屋","note":"回苏州以后，沿着师惠坊走一走，挑家两个人都中意的小店。","group":"约好了","theme":"吃喝","done":false},{"title":"两只手柄的胡闹厨房","note":"游戏装好了，等坐在一起，看看谁负责切菜、谁来救火。","group":"想一起","theme":"游戏","done":false},{"title":"一起去趟东北","note":"一个还没去过，另一个提议正合心意。季节和城市都可以慢慢挑。","group":"约好了","theme":"旅行","done":false},{"title":"一起过圣诞节","note":"说起以后怎么过圣诞，已经互相预订了那一天。","group":"约好了","theme":"心事","done":false},{"title":"拍一张两个人的合照","note":"上次帮朋友拍的那种，这回摄影师自己也要入镜。","group":"想一起","theme":"日常","done":false},{"title":"回昆山，去阿芳","note":"排进回昆山后的饭局。这次两个人一起去点菜。","group":"想一起","theme":"吃喝","done":false},{"title":"上一堂游泳课","note":"一个小时候没学会，一个主动认领教练的位置。","group":"约好了","theme":"运动","done":false},{"title":"抓大鹅，分个高下","note":"隔着手机下的战书，回去以后当面比一局。","group":"约好了","theme":"游戏","done":false},{"title":"一起逛山姆","note":"从想一起推辆购物车，聊到连去哪家超市都想好了。","group":"想一起","theme":"日常","done":false},{"title":"把月宫排进约会","note":"从前宿舍团建爱去的地方，下次留给两个人放松。","group":"想一起","theme":"日常","done":false},{"title":"坐一起看场电竞比赛","note":"上次一边安静一边喊哑了嗓子。下回一起听最后那波团战。","group":"想一起","theme":"游戏","done":false},{"title":"开车来接机","note":"当时隔了一万多公里开玩笑说来接。真定下航班，再对一次时间。","group":"想一起","theme":"旅行","done":false},{"title":"补上没看见的富士山","note":"两个人以前都没碰上好天气，这回一起去碰碰运气。","group":"约好了","theme":"旅行","done":false},{"title":"给招牌健身餐打分","note":"据说能排进自己做过的前三名。评委只差吃到这一口了。","group":"约好了","theme":"吃喝","done":false},{"title":"到芜湖找你","note":"说到来老家玩，连到时候开谁的车去接都考虑到了。","group":"约好了","theme":"旅行","done":false},{"title":"给见面留几天空白","note":"刚见面的时候就先开开心心玩几天，其他的事不急着定。","group":"约好了","theme":"心事","done":false},{"title":"给你剥一盘虾","note":"饭还没约到哪天，倒先把谁来剥、要不要戴手套商量好了。","group":"约好了","theme":"吃喝","done":false},{"title":"回去一起练一场","note":"平时隔着屏幕报训练进度，见面去同一间健身房。","group":"约好了","theme":"运动","done":false},{"title":"凑桌一夜狼人杀","note":"等人齐了开一局，听听对方当狼时怎么给自己辩护。","group":"想一起","theme":"游戏","done":false},{"title":"去听场说唱现场","note":"平时在歌单里碰头的那几位，挑一场都想听的演出。","group":"想一起","theme":"影音","done":false},{"title":"并排看一回月亮","note":"上次都想用手机拍给对方看，这次看肉眼里更大的那一个。","group":"想一起","theme":"日常","done":false},{"title":"互相打卡","note":"练完来报个到，隔着时差也能知道对方今天练了什么。","group":"约好了","theme":"运动","done":false},{"title":"把三选一的饭局定下来","note":"新荣记、无蟹居、遇外滩，到时候看看哪一家有位子。","group":"想一起","theme":"吃喝","done":false},{"title":"看看冰箱贴收藏","note":"去看冰箱两侧都贴了什么，顺便听听每一枚从哪里带回来。","group":"想一起","theme":"日常","done":false},{"title":"饭后去甜发发","note":"那条路上的糖水店。去阿芳的那天，记得给甜品留点地方。","group":"想一起","theme":"吃喝","done":false},{"title":"学一学天鹅颈","note":"一个还没练过，一个说动作早成了肌肉记忆。约一回肩颈小课。","group":"想一起","theme":"运动","done":false},{"title":"面对面下把酒馆战棋","note":"平时各看各的屏幕，回去坐在一块儿选随从。","group":"想一起","theme":"游戏","done":false},{"title":"把那顿请客兑现","note":"等回去约上朋友一起吃。谁来买单，到时候再争一回。","group":"想一起","theme":"吃喝","done":false},{"title":"去太湖一号吃那一份","note":"以前家里常打包带回来的那道菜，这次直接去店里吃。","group":"想一起","theme":"吃喝","done":false},{"title":"做个蛋糕给你","note":"已经说在学了，等第一次亲手把蛋糕端上桌。","group":"想一起","theme":"吃喝","done":false},{"title":"翻完手机里的珍藏照","note":"看过蘑菇头时期的自拍，剩下那些先不发，留到见面再翻。","group":"想一起","theme":"日常","done":false},{"title":"北京环球影城","note":"如果只空得出两天，就把两天留给园区。北京是备选之一。","group":"愿望","theme":"旅行","done":false},{"title":"一起爬老君山","note":"聊到爬山时提出来的下一座山。至于要不要凌晨出发，再商量。","group":"想一起","theme":"旅行","done":false},{"title":"去家附近吃三明治","note":"总听说那家三明治，清单里别漏了要一起点的咖啡。","group":"想一起","theme":"吃喝","done":false},{"title":"再开一间无声自习室","note":"各做各的事，视频开着，抬头就能看见对方。","group":"想一起","theme":"校园","done":false},{"title":"轮流做一晚 DJ","note":"一起听歌，这首你放，下一首换我。","group":"想一起","theme":"影音","done":false},{"title":"重温哈利·波特","note":"从湖边那个梦里聊到的电影，接着上次看过的地方往下看。","group":"想一起","theme":"影音","done":false},{"title":"请圣迭戈的导游上岗","note":"等能去加州玩，先听当地那位熟人怎么安排第一站。","group":"愿望","theme":"旅行","done":false},{"title":"去奥兰多迪士尼","note":"聊起美国的旅行路线，除了纽约，还提到了奥兰多的迪士尼。","group":"愿望","theme":"旅行","done":false},{"title":"去一趟纽约","note":"从美剧聊到想去的地方，后来规划美国路线时又提到了纽约。","group":"愿望","theme":"旅行","done":false},{"title":"品鉴蔓越莓烤鸡","note":"找找那份吃起来有点惊喜的烤鸡，看两个人会不会都选蔓越莓那一口。","group":"想一起","theme":"吃喝","done":false},{"title":"预约一次私人造型","note":"卷发工具已经摆了一排，下次轮到这位自荐的发型师上手。","group":"想一起","theme":"日常","done":false},{"title":"亲手拼个小挂件","note":"挑一个想随身带的小图案，请对方用拼豆拼出来。","group":"想一起","theme":"日常","done":false},{"title":"坐同一张桌子自习","note":"等两个人都要赶进度时，面对面占一张桌子。","group":"想一起","theme":"校园","done":false},{"title":"生日也收一张贺卡","note":"过生日想要的东西里，还要算上那张亲手写的卡片。","group":"愿望","theme":"心事","done":false},{"title":"试一回 In-N-Out","note":"大名鼎鼎的加州汉堡，等有机会亲自尝尝。","group":"愿望","theme":"吃喝","done":false},{"title":"见证第一个引体向上","note":"聊过见面时能不能独立拉一个。能拉到多高，都请对方来做观众。","group":"愿望","theme":"运动","done":false},{"title":"把打字省略的事讲完","note":"找个不赶时间的晚上，慢慢讲那些非得配着语气才好笑的事。","group":"想一起","theme":"日常","done":false},{"title":"见面时交换进步","note":"各自努力的日子里，遇到难题就互相鼓鼓劲，见面讲给对方听。","group":"想一起","theme":"心事","done":false},{"title":"大事可以改主意","note":"如果情况变了，两个人都可以重新考虑，不必为了先前的一句话为难自己。","group":"约好了","theme":"心事","done":false},{"title":"有难处就一起想","note":"担心可以问，没想清楚也能先说出来。等有了新消息再一起商量。","group":"想一起","theme":"心事","done":false},{"title":"论文中了，顺道见面","note":"如果有机会去美国参加交通会议，就把见面也排进行程。","group":"愿望","theme":"校园","done":false},{"title":"二刷印尼，去浮潜","note":"再去一次那片海，这回想留点时间看看水下。","group":"愿望","theme":"旅行","done":false},{"title":"赶上南京梧桐落叶","note":"下次去南京，想挑梧桐大道铺满落叶的时候。","group":"愿望","theme":"旅行","done":false},{"title":"在苏州中心吃点都德","note":"聊起苏州中心吃什么时收到的推荐，记下这顿粤式点心。","group":"想一起","theme":"吃喝","done":false},{"title":"每年都说新年快乐","note":"把好多年没断过的保留节目接着做下去。","group":"想一起","theme":"心事","done":false},{"title":"把睡觉时间往前挪","note":"先早半个小时。哪天做到了，第二天记得互相表扬。","group":"想一起","theme":"日常","done":false},{"title":"记得提醒我喝水","note":"学习忙起来顾不上看水杯时，让另一头监督一下。","group":"想一起","theme":"日常","done":false},{"title":"下次练完给你看","note":"收下健身照的预订，换好衣服之前记得留一张。","group":"想一起","theme":"运动","done":false},{"title":"当面看一次你害羞","note":"电话里只能听出声音有点不一样，好奇那时的表情。","group":"愿望","theme":"心事","done":false},{"title":"再打一次睡着的电话","note":"找个都不着急挂电话的夜晚，困了就一起睡。","group":"想一起","theme":"日常","done":false},{"title":"去常去的烧烤店吃宵夜","note":"那家和朋友总去的老店，等回去一起试试。","group":"想一起","theme":"吃喝","done":false},{"title":"去大学南校食堂","note":"从能不能刷微信聊到了食堂口味，有机会去尝一顿。","group":"想一起","theme":"校园","done":false},{"title":"结束异地","note":"想有一天不用再对着时差算见面的日子。先把这份心愿留在这里。","group":"愿望","theme":"心事","done":false},{"title":"补喝那杯错过的饮料","note":"前年喝到、去年没赶上的那一款，这回想一起去买。","group":"想一起","theme":"吃喝","done":false},{"title":"试试新出的香草口味","note":"还没尝过的那一款香草新品，下次路过留意一下。","group":"愿望","theme":"吃喝","done":false},{"title":"叫上朋友打麻将","note":"从牌桌聊到最想玩的其实是麻将，等能凑齐四个人再开桌。","group":"愿望","theme":"游戏","done":false},{"title":"跟着歌去香港","note":"听汤令山听出了去香港的念头，先记下这个目的地。","group":"愿望","theme":"旅行","done":false},{"title":"去台湾走走","note":"聊起各自去过的地方时提到的心愿，还没定行程。","group":"愿望","theme":"旅行","done":false},{"title":"预订小鱼姐姐的副驾","note":"上次光顾着问坐副驾要不要排队。下次出门，让她开车带一程。","group":"想一起","theme":"日常","done":false},{"title":"接下那顿家常饭的邀请","note":"看过一桌菜的照片，连厨艺都夸过了。下回想坐下来吃。","group":"想一起","theme":"吃喝","done":false},{"title":"带弟弟玩一局游戏","note":"收到一份小邀请，想和弟弟玩的话，先从他爱玩的游戏开始。","group":"想一起","theme":"游戏","done":false},{"title":"逛逛那条满是碳水的街","note":"看到那条路上好吃的那么多，已经先开口请对方带路了。","group":"想一起","theme":"吃喝","done":false},{"title":"请小鱼姐姐带一把排位","note":"听完第一次六局赢五局的战绩，赶紧约了下一次的场外指导。","group":"想一起","theme":"游戏","done":false},{"title":"尝尝苏州中心的 COCOCEAN","note":"聊新加坡的椰子饮料时收到的推荐。喝过没有记不清，这回认真尝尝。","group":"想一起","theme":"吃喝","done":false},{"title":"想要什么就告诉对方","note":"两个人都说，关系很亲近了，才愿意把自己对彼此的期待说出来。","group":"想一起","theme":"心事","done":false},{"title":"隔一天练一次","note":"说好一个人照着隔天训练的计划练，另一个人来监督。","group":"约好了","theme":"运动","done":false},{"title":"补领考试后的奖励","note":"下次见面，把考前说过的那个吻兑现。后来还改了规则，没考好也有。","group":"想一起","theme":"心事","done":false},{"title":"把京都和北海道留给下一次","note":"说起上次的大阪和东京，再去日本时，京都和北海道也都想看看。","group":"愿望","theme":"旅行","done":false},{"title":"以后养一只狗","note":"随口说很想养狗，对面马上就记下了。等有时间好好照顾它再说。","group":"愿望","theme":"日常","done":false},{"title":"追完《槲寄生谋杀案》第三季","note":"每季最后都留一个大悬念，等第三季的那阵子尤其心急。","group":"愿望","theme":"影音","done":false},{"title":"回上海吃醉师傅","note":"从海上坐船回去时就惦记起那口甜品了。","group":"愿望","theme":"吃喝","done":false},{"title":"在宿舍挂个圣诞花环","note":"上课时还特地搜了一下，想给住的地方添一点过节的气氛。","group":"愿望","theme":"校园","done":false},{"title":"去澳洲交换学习","note":"聊到下学期有机会去上课，还有自己的工位。先记下当时的向往。","group":"愿望","theme":"校园","done":false},{"title":"试试肉桂味的面包","note":"听对方形容得像大料、像红烧肉，反而想亲自验证一下。","group":"愿望","theme":"吃喝","done":false},{"title":"去看看路边那座教堂","note":"当时在路上看见，觉得特别好看，说下次想专门去看看。","group":"愿望","theme":"旅行","done":false},{"title":"给自己添台拍立得","note":"喜欢拿在手里的照片，后来拍立得也上了想买的清单。","group":"愿望","theme":"日常","done":false},{"title":"奔波完吃碗大肉面","note":"在外面跑了几天，最馋的竟然是一碗熟悉的热面。","group":"愿望","theme":"吃喝","done":false},{"title":"十分钟小画展","note":"各自画一只小动物，混进几张旧画里，让对方猜哪幅是刚画的。","group":"约会灵感","theme":"日常","done":false},{"title":"一人一张拍立得","note":"同一天，各自拍下最想带走的一个瞬间。洗出来以后交换。","group":"约会灵感","theme":"日常","done":false},{"title":"彩色袜子训练日","note":"各替对方挑一双袜子，穿去健身房，看看有没有那位红黄配色的选手抢眼。","group":"约会灵感","theme":"运动","done":false},{"title":"江之岛走到海边","note":"让去过的人带路，把那次一个人走过的路再走一遍。","group":"约会灵感","theme":"旅行","done":false},{"title":"晚自习后的瘦肉丸","note":"冬天找个晚上去学校附近，等最后一节课下课，再去买两份热的。","group":"约会灵感","theme":"校园","done":false},{"title":"南昌地图盲选三家","note":"从那张密密麻麻的地图里各挑一家，最后一家交给路上闻到的香味。","group":"约会灵感","theme":"吃喝","done":false},{"title":"一起试播一集韩剧","note":"把被郑重推荐过的《背着善宰跑》打开，先看一集再决定要不要追下去。","group":"约会灵感","theme":"影音","done":false},{"title":"留两段声音给明年","note":"各录一分钟，把今天最想讲的事存起来。明年再听听声音变了多少。","group":"约会灵感","theme":"心事","done":false},{"title":"在圣莫妮卡等日落","note":"沿着海边走到天黑，最后一点橙色也看完再回去。","group":"约会灵感","theme":"旅行","done":false},{"title":"牵手去取咖啡","note":"挑一家步行能到的小店，点两杯自取，穿着最舒服的衣服出门。","group":"约会灵感","theme":"日常","done":false},{"title":"两个人的年度歌单","note":"各挑五首今年最常听的歌，顺手写下那阵子在忙什么。","group":"约会灵感","theme":"影音","done":false},{"title":"轮流敲开布丁的焦糖壳","note":"到 TWUUOO 点一份焦糖布丁，试试那层脆壳能分成几块。","group":"约会灵感","theme":"吃喝","done":false},{"title":"凭记忆画一张座位表","note":"从高中时的前后桌画起，看看两个人记得的教室有几处不一样。","group":"约会灵感","theme":"校园","done":false},{"title":"同一张照片，两种调色","note":"各修一次同一张原图，不许提前看，最后一起揭晓。","group":"约会灵感","theme":"日常","done":false},{"title":"炉石双人解说席","note":"一个人打，另一个人解说。碰上漂亮的翻盘就全体起立。","group":"约会灵感","theme":"游戏","done":false},{"title":"复刻小学的冬瓜汤","note":"一起煮一锅，最后撒一点虾米，尝尝是不是记得的那个味道。","group":"约会灵感","theme":"吃喝","done":false},{"title":"等苏州真的下雪","note":"如果有一天醒来窗外全白了，就去楼下踩出两行脚印。","group":"约会灵感","theme":"日常","done":false},{"title":"芝加哥的冬日散步","note":"拿出照着南昌攻略做的那张图，各选一个停靠点，中间找间店暖手。","group":"约会灵感","theme":"旅行","done":false},{"title":"两家奶茶盲喝","note":"李若桃和爷爷不泡茶各选一杯，遮住店名，看谁认得出自己的最爱。","group":"约会灵感","theme":"吃喝","done":false},{"title":"带着热饮等一场日出","note":"吸取上回提前两小时挨冻的教训，先查好日出时间，再带着早餐出发。","group":"约会灵感","theme":"旅行","done":false},{"title":"夜市推荐实地复查","note":"八点去大学夜市，炒面拼饼丝和炸串各买一份，看看推荐靠不靠谱。","group":"约会灵感","theme":"吃喝","done":false},{"title":"给两个人建个灵感群","note":"轮流存下想去的店和突然想到的事。既然总会发到一个群，就只建一个。","group":"约会灵感","theme":"日常","done":false},{"title":"最后一门考完就庆祝","note":"不等成绩出来，关掉电脑，换上拖鞋，挑一件两个人都想做的事。","group":"约会灵感","theme":"校园","done":false}],"batches":[{"batch":"b0001","documents":[{"id":"b0001/001","count":650,"total":651,"chars":4344,"han":4084,"otherLetters":112,"numbers":16,"hidden":1,"blanks":0,"lengths":[256,310,75,7,2],"words":{"哈哈":52,"见面":1,"宝宝":25,"晚安":3,"老婆":5,"想你":6,"咖啡":2,"吃饭":4,"早呀":4,"好吃":2,"回国":2,"健身":9,"学习":4,"燕麦":1,"可爱":9,"心疼":3,"辛苦":3,"babe":2,"小宝宝":5,"睡觉":2,"抱抱":1,"一起":1,"爱你":1,"外卖":1,"奶茶":1,"宝贝":2,"开心":1,"想我":1,"老公":1,"晚饭":1},"emoji":{"[呲牙]":6,"[旺柴]":1,"[大哭]":1,"[害羞]":2},"longest":27},{"id":"b0001/002","count":1055,"total":1055,"chars":7775,"han":7262,"otherLetters":245,"numbers":25,"hidden":0,"blanks":0,"lengths":[307,534,199,14,1],"words":{"健身":3,"炉石":1,"做梦":3,"哈哈":77,"想你":7,"宝宝":22,"小宝宝":3,"好吃":1,"辛苦":1,"上课":4,"外卖":3,"可爱":7,"咖啡":6,"早餐":1,"论文":1,"吃饭":15,"一起":12,"babe":2,"刷视频":1,"旅行":1,"开心":7,"小鱼":1,"睡觉":5,"喜欢你":2,"老婆":9,"老公":1,"加油":1,"晚安":2,"上班":1,"爱你":1,"面包":1},"emoji":{"[爱心]":3,"[流泪]":17,"[阴险]":1,"[猪头]":2,"[亲亲]":2,"[大哭]":1,"[害羞]":1},"longest":15},{"id":"b0001/003","count":979,"total":985,"chars":6280,"han":5819,"otherLetters":202,"numbers":48,"hidden":0,"blanks":6,"lengths":[374,476,116,12,1],"words":{"火鸡面":2,"哈哈":76,"宝宝":23,"可爱":9,"开心":5,"小鱼姐姐":1,"小鱼":1,"姐姐":2,"babe":6,"好吃":2,"想你":11,"早呀":3,"老婆":2,"抱抱":1,"想我":2,"做梦":1,"回国":3,"健身":6,"老公":1,"晚安":4,"睡觉":4,"爱你":1,"咖啡":4,"吃饭":6,"拍照":1,"学习":1,"小宝宝":1,"上课":2,"一起":3,"鱼神":2,"宝贝":1,"论文":1},"emoji":{"[流泪]":5,"[亲亲]":10,"[阴险]":1,"[勾引]":6,"[心碎]":1},"longest":15},{"id":"b0001/004","count":1209,"total":1210,"chars":9282,"han":7952,"otherLetters":524,"numbers":70,"hidden":0,"blanks":1,"lengths":[443,551,178,26,11],"words":{"哈哈":80,"外卖":6,"爱你":4,"回国":3,"宝宝":26,"咖啡":6,"可爱":7,"吃饭":4,"炉石":3,"健身":2,"想你":9,"小宝宝":9,"见面":1,"做梦":1,"睡觉":4,"晚安":3,"babe":4,"好吃":3,"小鱼姐姐":3,"小鱼":3,"姐姐":4,"论文":1,"宝贝":5,"晚饭":1,"喜欢你":3,"一起":4,"科研":2,"老婆":1,"学习":1,"开心":1,"早呀":1,"奶茶":1},"emoji":{"[尴尬]":2,"[阴险]":6,"[亲亲]":12,"[苦涩]":1,"[流泪]":83,"[害羞]":1,"[晕]":1,"[勾引]":1,"[抠鼻]":1},"longest":17},{"id":"b0001/005","count":966,"total":967,"chars":7251,"han":6711,"otherLetters":168,"numbers":44,"hidden":1,"blanks":0,"lengths":[363,452,126,21,4],"words":{"哈哈":47,"睡觉":6,"一起":9,"晚安":6,"宝宝":26,"上课":2,"心疼":3,"健身":6,"babe":17,"回国":3,"吃饭":3,"可爱":4,"炉石":1,"小鱼姐姐":3,"小鱼":3,"姐姐":3,"喜欢你":5,"想你":7,"好吃":8,"做梦":1,"宝贝":2,"爱你":2,"小宝宝":4,"拍照":1,"咖啡":2,"开心":9,"学习":3,"早呀":1,"见面":3,"外卖":4,"辛苦":1,"老公":1,"上班":1},"emoji":{"[害羞]":4,"[流泪]":17,"[阴险]":3,"[抠鼻]":1,"[亲亲]":17,"[猪头]":2,"[可怜]":1,"[大哭]":3,"[惊讶]":3},"longest":14},{"id":"b0001/006","count":1442,"total":1444,"chars":9333,"han":8717,"otherLetters":313,"numbers":49,"hidden":2,"blanks":0,"lengths":[537,723,166,15,1],"words":{"哈哈":133,"健身":7,"炉石":4,"宝宝":28,"一起":5,"小宝宝":4,"好吃":4,"小鱼姐姐":8,"小鱼":8,"姐姐":8,"开心":2,"睡觉":7,"想你":3,"想我":1,"上课":12,"babe":14,"心疼":4,"可爱":8,"喜欢你":2,"咖啡":4,"学习":7,"晚安":2,"宝贝":3,"回国":2,"吃饭":6,"面包":4,"水果":1,"奶茶":1,"早呀":3,"拍照":1,"鸡胸":1},"emoji":{"[流泪]":5,"[害羞]":1,"[呲牙]":5,"[福]":1,"[哇]":1,"[亲亲]":2,"[脸红]":1},"longest":18},{"id":"b0001/007","count":2505,"total":2515,"chars":16429,"han":15325,"otherLetters":466,"numbers":140,"hidden":3,"blanks":7,"lengths":[913,1236,326,29,1],"words":{"一起":16,"宝宝":66,"小宝宝":27,"健身":17,"哈哈":207,"可爱":12,"爱你":3,"想你":18,"早呀":3,"回国":4,"宝贝":2,"babe":22,"外卖":2,"加油":2,"小鱼姐姐":12,"小鱼":12,"姐姐":13,"辛苦":2,"晚饭":1,"好吃":6,"睡觉":4,"论文":1,"吃饭":9,"奶茶":5,"晚安":5,"做梦":2,"开心":4,"心疼":2,"上课":4,"学习":5,"上班":2,"想我":1,"见面":1,"咖啡":3,"面包":3,"炉石":2},"emoji":{"[流泪]":25,"[猪头]":5,"[偷笑]":2,"[爱心]":2,"[强]":10,"[呲牙]":9,"[微笑]":1,"[拥抱]":4,"[嘘]":1,"[勾引]":1,"[月亮]":1,"[发呆]":1,"[跳跳]":1,"[哇]":1,"[亲亲]":1},"longest":23},{"id":"b0001/008","count":1053,"total":1056,"chars":8744,"han":8092,"otherLetters":248,"numbers":80,"hidden":3,"blanks":0,"lengths":[384,507,130,16,16],"words":{"哈哈":72,"心疼":1,"宝宝":11,"babe":8,"吃饭":4,"好吃":3,"晚安":7,"睡觉":1,"小宝宝":4,"想你":7,"宝贝":5,"抱抱":1,"开心":2,"喜欢你":3,"加油":2,"爱你":2,"老公":1,"早呀":2,"健身":5,"一起":3,"科研":3,"晚饭":2,"学习":1,"咖啡":4,"想我":1,"上课":4,"姐姐":7,"小鱼姐姐":4,"小鱼":4,"辛苦":1,"可爱":2,"论文":4},"emoji":{"[猪头]":2,"[爱心]":2},"longest":58},{"id":"b0001/009","count":1255,"total":1256,"chars":8025,"han":7576,"otherLetters":256,"numbers":12,"hidden":1,"blanks":0,"lengths":[475,618,151,10,1],"words":{"babe":9,"哈哈":92,"咖啡":4,"上课":3,"开心":5,"拍照":1,"姐姐":2,"宝宝":20,"小宝宝":6,"可爱":10,"睡觉":5,"做梦":2,"健身":3,"学习":1,"外卖":3,"晚安":3,"好吃":4,"一起":6,"想我":1,"宝贝":1,"喜欢你":6,"想你":8,"火鸡面":4,"爱你":1,"抱抱":1,"回国":1},"emoji":{"[呲牙]":4,"[亲亲]":5,"[流泪]":4,"[勾引]":1,"[猪头]":8,"[爱心]":3,"[心碎]":1},"longest":38},{"id":"b0001/010","count":1713,"total":1714,"chars":11195,"han":10272,"otherLetters":477,"numbers":59,"hidden":1,"blanks":0,"lengths":[657,833,195,25,3],"words":{"哈哈":115,"吃饭":6,"科研":5,"晚安":8,"宝宝":34,"小宝宝":15,"一起":10,"babe":22,"奶茶":3,"可爱":15,"学习":4,"想你":8,"睡觉":5,"健身":7,"晚饭":1,"面包":1,"想我":1,"心疼":4,"好吃":3,"开心":5,"老公":1,"喜欢你":6,"辛苦":2,"早呀":1,"咖啡":2,"姐姐":2,"上课":2,"论文":1,"宝贝":2,"见面":1,"做梦":1,"加油":1},"emoji":{"[勾引]":7,"[流泪]":4,"[心碎]":1,"[阴险]":1,"[亲亲]":11,"[呲牙]":1,"[庆祝]":11,"[烟花]":11,"[爱心]":1,"[嘴唇]":1,"[猪头]":1},"longest":21},{"id":"b0001/011","count":2464,"total":2476,"chars":16686,"han":15846,"otherLetters":347,"numbers":89,"hidden":9,"blanks":3,"lengths":[938,1196,298,27,5],"words":{"哈哈":140,"咖啡":1,"健身":8,"学习":4,"外卖":3,"可爱":23,"上课":10,"晚安":6,"想你":10,"鸡胸":5,"喜欢你":2,"小鱼":1,"姐姐":6,"一起":11,"睡觉":12,"见面":1,"老公":1,"心疼":2,"宝宝":3,"加油":1,"好吃":10,"辛苦":2,"吃饭":5,"babe":4,"拍照":2,"小宝宝":2,"奶茶":2,"开心":1,"回国":2,"想我":2,"做梦":1,"论文":2,"科研":3,"燕麦":1,"水果":2},"emoji":{"[爱心]":2,"[太阳]":1,"[阴险]":2,"[流泪]":5,"[呲牙]":3,"[委屈]":1,"[抱拳]":3,"[愉快]":1,"[右哼哼]":3,"[惊讶]":1,"[嘘]":1},"longest":43,"parts":[{"id":"b0001/011","count":1488,"total":1500,"chars":10643,"han":10088,"otherLetters":198,"numbers":69,"hidden":9,"blanks":3,"lengths":[541,733,190,19,5],"words":{"哈哈":79,"咖啡":1,"健身":7,"学习":1,"外卖":3,"可爱":8,"上课":7,"晚安":1,"想你":5,"鸡胸":2,"喜欢你":2,"小鱼":1,"姐姐":5,"一起":6,"睡觉":5,"见面":1,"老公":1,"心疼":1,"宝宝":1,"加油":1,"好吃":3,"辛苦":2},"emoji":{"[爱心]":2,"[太阳]":1,"[阴险]":2,"[流泪]":2,"[呲牙]":2,"[委屈]":1,"[抱拳]":1,"[愉快]":1},"longest":43},{"id":"b0001/011","count":976,"total":976,"chars":6043,"han":5758,"otherLetters":149,"numbers":20,"hidden":0,"blanks":0,"lengths":[397,463,108,8,0],"words":{"哈哈":61,"吃饭":5,"babe":4,"可爱":15,"睡觉":7,"晚安":5,"上课":3,"拍照":2,"宝宝":2,"小宝宝":2,"心疼":1,"鸡胸":3,"奶茶":2,"开心":1,"回国":2,"一起":5,"想我":2,"想你":5,"做梦":1,"论文":2,"学习":3,"健身":1,"姐姐":1,"好吃":7,"科研":3,"燕麦":1,"水果":2},"emoji":{"[流泪]":3,"[抱拳]":2,"[呲牙]":1,"[右哼哼]":3,"[惊讶]":1,"[嘘]":1},"longest":18}]},{"id":"b0001/012","count":2046,"total":2046,"chars":13745,"han":13053,"otherLetters":299,"numbers":86,"hidden":0,"blanks":0,"lengths":[740,979,297,30,0],"words":{"一起":18,"吃饭":13,"上课":4,"想我":3,"睡觉":9,"哈哈":113,"可爱":10,"喜欢你":8,"做梦":3,"晚安":6,"想你":6,"回国":3,"奶茶":1,"开心":4,"学习":1,"加油":2,"健身":4,"面包":3,"火鸡面":3,"老公":1,"早呀":1,"鸡胸":2,"咖啡":3,"论文":5,"好吃":1,"姐姐":1,"燕麦":1},"emoji":{"[呲牙]":8,"[得意]":1,"[勾引]":4,"[流泪]":2,"[抠鼻]":1,"[耶]":1,"[阴险]":1,"[抱拳]":1,"[色]":1,"[哇]":4,"[爱心]":5},"longest":16},{"id":"b0001/013","count":3273,"total":3284,"chars":20091,"han":18908,"otherLetters":607,"numbers":121,"hidden":11,"blanks":0,"lengths":[1274,1617,362,20,0],"words":{"吃饭":8,"哈哈":244,"可爱":8,"睡觉":8,"晚安":11,"好吃":7,"健身":12,"早呀":2,"燕麦":3,"上班":1,"科研":1,"一起":11,"回国":4,"开心":5,"学习":5,"早餐":1,"论文":2,"加油":3,"想你":4,"做梦":2,"宝宝":5,"奶茶":5,"晚饭":1,"拍照":2,"想我":1,"上课":2,"姐姐":1,"小宝宝":4,"面包":1,"辛苦":2,"组会":1,"喜欢你":1},"emoji":{"[得意]":5,"[呲牙]":17,"[勾引]":13,"[流泪]":11,"[捂脸]":1,"[色]":2,"[闭嘴]":1,"[加油]":1,"[菜刀]":1,"[发怒]":1,"[晕]":1,"[月亮]":1},"longest":27},{"id":"b0001/014","count":1795,"total":1797,"chars":11421,"han":10786,"otherLetters":299,"numbers":75,"hidden":2,"blanks":0,"lengths":[680,909,196,8,2],"words":{"可爱":9,"好吃":6,"哈哈":116,"咖啡":2,"吃饭":6,"睡觉":5,"上班":1,"开心":3,"面包":1,"拍照":1,"鸡胸":1,"回国":1,"一起":2,"心疼":2,"健身":3,"晚安":1,"上课":3,"科研":1,"喜欢你":1,"做梦":1,"想你":1,"辛苦":3,"加油":2},"emoji":{"[流泪]":8,"[得意]":3,"[呲牙]":4,"[委屈]":1,"[勾引]":11},"longest":20},{"id":"b0001/015","count":1097,"total":1097,"chars":6507,"han":6172,"otherLetters":170,"numbers":33,"hidden":0,"blanks":0,"lengths":[442,550,101,4,0],"words":{"哈哈":87,"上课":2,"睡觉":5,"晚安":1,"见面":1,"吃饭":3,"好吃":3,"开心":1,"可爱":8,"回国":2,"拍照":2,"宝宝":4,"健身":2,"一起":3,"论文":1,"咖啡":4,"做梦":1,"辛苦":1,"学习":1},"emoji":{"[睡]":1,"[闭嘴]":2,"[勾引]":7,"[流泪]":5,"[阴险]":3,"[坏笑]":1,"[呲牙]":3,"[猪头]":1},"longest":17},{"id":"b0001/016","count":2610,"total":2637,"chars":18733,"han":17533,"otherLetters":443,"numbers":100,"hidden":9,"blanks":18,"lengths":[1031,1227,311,26,15],"words":{"哈哈":191,"开心":12,"上班":4,"辛苦":5,"做梦":2,"论文":3,"睡觉":12,"可爱":17,"好吃":10,"吃饭":4,"外卖":2,"咖啡":10,"面包":3,"奶茶":1,"学习":5,"晚安":10,"上课":8,"早呀":2,"回国":1,"健身":3,"一起":6,"老公":1,"见面":1,"姐姐":1,"旅行":1,"想我":1},"emoji":{"[呲牙]":13,"[流泪]":18,"[勾引]":22,"[让我看看]":1,"[害羞]":1,"[色]":8,"[握手]":3,"[抓狂]":1,"[阴险]":2,"[机智]":1,"[强]":4,"[调皮]":1,"[抠鼻]":1,"[撇嘴]":1,"[弱]":1,"[心碎]":1,"[菜刀]":1},"longest":30},{"id":"b0001/017","count":2706,"total":2707,"chars":17709,"han":16680,"otherLetters":555,"numbers":55,"hidden":1,"blanks":0,"lengths":[1026,1286,366,27,1],"words":{"外卖":1,"可爱":19,"哈哈":189,"晚安":10,"睡觉":6,"早餐":1,"辛苦":8,"论文":2,"上课":2,"晚饭":2,"健身":15,"好吃":5,"开心":2,"咖啡":4,"早呀":2,"吃饭":3,"上班":1,"一起":9,"见面":3,"奶茶":2,"拍照":1,"做梦":1,"科研":1,"喜欢你":1},"emoji":{"[呲牙]":8,"[阴险]":13,"[勾引]":20,"[嘘]":2,"[强]":1,"[流泪]":22,"[惊恐]":1,"[偷笑]":4,"[太阳]":2,"[骷髅]":3,"[色]":1},"longest":18},{"id":"b0001/018","count":1390,"total":1396,"chars":11882,"han":11065,"otherLetters":267,"numbers":118,"hidden":4,"blanks":2,"lengths":[504,620,186,55,25],"words":{"哈哈":121,"好吃":3,"健身":6,"开心":2,"见面":5,"一起":8,"上班":2,"抱抱":1,"回国":1,"可爱":8,"吃饭":3,"睡觉":4,"想我":1,"咖啡":2,"喜欢你":1,"面包":1},"emoji":{"[发抖]":1,"[强]":5,"[勾引]":1,"[心碎]":1,"[流泪]":10,"[阴险]":5},"longest":16},{"id":"b0001/019","count":2966,"total":2967,"chars":19936,"han":18459,"otherLetters":555,"numbers":78,"hidden":1,"blanks":0,"lengths":[1145,1377,404,36,4],"words":{"老婆":10,"爱你":4,"上课":11,"哈哈":220,"小鱼姐姐":15,"小鱼":15,"姐姐":16,"宝宝":69,"晚饭":6,"想你":13,"外卖":5,"回国":3,"咖啡":8,"早餐":2,"吃饭":12,"炉石":4,"可爱":12,"好吃":17,"睡觉":12,"晚安":10,"健身":10,"一起":19,"开心":4,"老公":3,"宝贝":6,"心疼":4,"鸡胸":5,"学习":12,"早呀":9,"奶茶":6,"想我":1,"抱抱":1,"喜欢你":3,"水果":2,"babe":13,"火鸡面":3,"面包":1,"燕麦":4,"辛苦":2,"加油":1,"旅行":1,"上班":4,"小宝宝":2,"科研":3,"见面":1,"论文":2,"鱼神":2},"emoji":{"[亲亲]":31,"[捂脸]":1,"[嘴唇]":4,"[发怒]":1,"[流泪]":35,"[阴险]":13,"[勾引]":5,"[害羞]":3,"[衰]":1,"[微笑]":1,"[坏笑]":1,"[偷笑]":3,"[憨笑]":1},"longest":26}]}],"topics":{"想说的话":["想你","喜欢你","想见你","晚安","开心","想我","心疼","抱抱","辛苦","爱你","早呀","加油"],"怎么称呼":["宝宝","小鱼姐姐","小鱼","老婆","老公","宝贝","babe","鱼神","小宝宝","姐姐"],"一日三餐":["吃饭","咖啡","奶茶","鸡胸","火鸡面","燕麦","早餐","面包","晚饭","水果","外卖","好吃"],"一起生活":["健身","睡觉","学习","旅行","论文","回国","刷视频","组会","炉石","见面","上课","上班","科研","做梦","拍照"]}}</script>
+<script>
+/* Combine per-document summaries without requesting individual messages. */
+const Metrics = (() => {
+  const spans=["1–4","5–10","11–20","21–50","51+"];
+  function build(docs){
+    const totals={docs,count:0,total:0,chars:0,han:0,otherLetters:0,numbers:0,hidden:0,blanks:0,lengths:[0,0,0,0,0],
+                  words:Object.create(null),emotes:0,longest:0};
+    const emoji=new Map();
+    for(const d of docs){
+      for(const k of ["count","total","chars","han","otherLetters","numbers","hidden","blanks"])totals[k]+=d[k];
+      d.lengths.forEach((n,i)=>totals.lengths[i]+=n);
+      for(const [word,n] of Object.entries(d.words))totals.words[word]=(totals.words[word]||0)+n;
+      for(const [label,n] of Object.entries(d.emoji)){
+        totals.emotes+=n;
+        emoji.set(label,(emoji.get(label)||0)+n);
+      }
+      totals.longest=Math.max(totals.longest,d.longest);
+    }
+    totals.written=totals.han+totals.otherLetters+totals.numbers;
+    totals.emoji=[...emoji].sort((a,b)=>b[1]-a[1]);
+    totals.mean=(totals.chars/(totals.count||1)).toFixed(1);
+    return totals;
+  }
+  function rank(s,terms){
+    return terms.map(w=>[w,s.words[w]||0]).sort((a,b)=>b[1]-a[1]);
+  }
+  function filter(docs,scope){
+    return docs.filter(d=>!scope||scope==="all"||scope===d.id||d.id.startsWith(scope+"/"));
+  }
+  return {build,rank,filter,spans};
+})();
+if(typeof module!=="undefined")module.exports=Metrics;
+
+</script>
+<script>
+"use strict";
+function clocks(){
+  const now=new Date();
+  const city=(name,zone)=>{
+    const v=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",hourCycle:"h23",timeZone:zone}).format(now);
+    return '<span>'+svg(+v.slice(0,2)<6||+v.slice(0,2)>=18?"moon":"sun")+name+' <b>'+v+'</b></span>';
+  };
+  return city("圣迭戈","America/Los_Angeles")+city("苏州","Asia/Shanghai");
+}
+const ideaGroup="约会灵感";
+const categories=["约好了","想一起","愿望",ideaGroup];
+const themes=["校园","心事","日常","吃喝","旅行","运动","游戏","影音","其他"];
+const stages=["高中时","毕业以后","2026 年 9 月","2026 年 10 月","2026 年 11 月","2026 年 12 月"];
+const onList=p=>p.group!==ideaGroup;
+const option=(value,label,selected=false)=>'<option value="'+esc(value)+'"'+(selected?" selected":"")+'>'+esc(label)+'</option>';
+function orderedMoments(){
+  // Keep the storage index for editing and old links. Unknown stages follow the existing ones.
+  const groups=[...new Set([...stages,...db.timeline.map(x=>x.group)])];
+  return db.timeline.map((x,i)=>({...x,i})).sort((a,b)=>groups.indexOf(a.group)-groups.indexOf(b.group));
+}
+function matchesGroup(x,g){
+  if(page==="timeline")return !g||x.group===g;
+  if(g==="待完成")return onList(x)&&!x.done;
+  if(g==="已完成")return x.done;
+  return g?x.group===g:onList(x);
+}
+function shelf(list,groups,size){
+  const focus=/^\d+$/.test(arg)?Number(arg):-1;
+  const params=arg.startsWith("browse?")?new URLSearchParams(arg.slice(7)):new URLSearchParams();
+  const legacy=page==="timeline"&&arg.startsWith("g/")?arg.slice(2):arg;
+  const requested=params.get("g")||legacy;
+  const selected=list.find(x=>x.i===focus);
+  const group=selected?(page==="plans"&&!onList(selected)?ideaGroup:""):groups.includes(requested)?requested:"";
+  const theme=themes.includes(params.get("t"))?params.get("t"):"";
+  const url=(g,t,n=1)=>{
+    const q=new URLSearchParams();
+    if(g)q.set("g",g);
+    if(t)q.set("t",t);
+    if(n>1)q.set("p",n);
+    return page+(q.size?"/browse?"+q:"");
+  };
+  const inGroup=list.filter(x=>matchesGroup(x,group));
+  const byTheme=x=>!theme||(x.theme||"其他")===theme;
+  const count=g=>list.filter(x=>matchesGroup(x,g)&&byTheme(x)).length;
+  const visible=inGroup.filter(byTheme);
+  const pages=Math.max(1,Math.ceil(visible.length/size));
+  const found=visible.findIndex(x=>x.i===focus);
+  const index=found>=0?Math.floor(found/size)+1:Math.min(pages,Math.max(1,parseInt(params.get("p"),10)||1));
+  const start=(index-1)*size;
+  const rows=visible.slice(start,start+size);
+  const chips=["",...groups].map(g=>{
+    const label=g?g.replace(/^2026 年 (?=\d+ 月)/,""):(page==="plans"?"全部清单":"全部");
+    return link(url(g,theme),esc(label)+" <b>"+count(g)+"</b>","chip"+(g===group?" active":"")+(g===ideaGroup?" idea-chip":""));
+  }).join("");
+  const available=themes.map(t=>[t,inGroup.filter(x=>(x.theme||"其他")===t).length]);
+  const picker='<label class="topic-select"><select aria-label="按主题筛选" data-jump>'+
+    option(url(group,""),"全部主题 · "+inGroup.length,!theme)+
+    available.filter(([t,n])=>n||t===theme).map(([t,n])=>option(url(group,t),t+" · "+n,theme===t)).join("")+
+    '</select>'+svg("down")+'</label>';
+  const pager=pages<=1?"":'<div class="leaf-pages" role="group" aria-label="翻页">'+
+    (index>1?link(url(group,theme,index-1),svg("back")+"上一页"):'<span>'+svg("back")+'上一页</span>')+
+    '<select data-jump aria-label="跳到第几页">'+
+    Array.from({length:pages},(_,k)=>option(url(group,theme,k+1),"第 "+(k+1)+" / "+pages+" 页",k+1===index)).join("")+'</select>'+
+    (index<pages?link(url(group,theme,index+1),"下一页"+svg("arrow")):'<span>下一页'+svg("arrow")+'</span>')+'</div>';
+  const range=rows.length?((start+1)+"–"+(start+rows.length)+" / "+visible.length):"0";
+  const clean=(group||theme)?link(page,"清除筛选","reset-shelf"):"";
+  const controls='<div class="shelf-tools"><div>'+picker+'<small>'+range+'</small>'+clean+'</div>'+pager+'</div>';
+  return {focus,group,count,url,theme,rows,controls,pager,chips};
+}
+function timeline(){
+  const desc=getPref("timeorder","desc")==="desc";
+  const dense=getPref("timeline")==="compact";
+  const list=orderedMoments();
+  if(desc)list.reverse();
+  const groups=[...new Set(list.map(x=>x.group))];
+  const {rows,count,focus:selected,group:current,chips,controls,pager,url,theme}=shelf(list,groups,10);
+  const groupUrl=g=>url(g,theme);
+  const order=btn("order",(desc?"从新到旧":"从旧到新"),"sub-button");
+  const view=btn("density",(dense?"展开详情":"精简视图"),"sub-button");
+  let old="";
+  const cards=rows.map(x=>{
+    const newGroup=old!==x.group;
+    old=x.group;
+    return (newGroup?'<div class="month"><i></i><h2>'+esc(x.group)+'</h2><small>'+count(x.group)+' 件</small></div>':"")+
+    '<article id="item'+x.i+'" class="moment'+(selected===x.i?" picked":"")+'"><i class="node"></i>'+
+    '<div class="moment-content">'+
+    '<div class="between"><span class="order">'+esc(x.theme||"其他")+'</span><div class="actions">'+
+    (reader?"":icon("edit","edit","编辑"+x.title,'data-id="'+x.i+'"'))+'</div></div>'+
+    '<div class="moment-row"><div class="body"><h3>'+esc(x.title)+'</h3>'+
+    '<p>'+esc(x.note)+'</p></div></div>'+
+    '</div></article>';
+  }).join("");
+  return head("我们的时光","从高中到现在，记下了 "+list.length+" 件事。",(reader?"":btn("new",svg("plus")+"记一件事")))+
+    '<div class="time-layout"><div class="journal">'+timeStrip(view,order)+'<div class="filters">'+
+    '<div class="chips">'+chips+'</div>'+controls+'</div>'+
+    '<div class="stream'+(dense?" dense":"")+'">'+(cards||empty('这个组合还没有时光，试试其他主题。'))+'</div>'+pager+'</div>'+
+    '<aside class="context"><div class="directory"><h3>时光索引</h3>'+
+    ["",...groups].map(g=>link(groupUrl(g),'<span>'+esc(g||"全部时光")+'</span><strong>'+count(g)+'</strong>',"index-link"+(g===current?" chosen":""))).join("")+
+    '</div><div class="side-clock">'+fish()+'<div class="clocks">'+clocks()+'</div></div></aside></div>';
+}
+function tick(i){
+  const done=db.plans[i].done;
+  if(reader)return '<span aria-hidden="true" class="readonly-mark'+(done?" filled":"")+'">'+(done?svg("tick"):"")+"</span>";
+  return btn("toggle",done?svg("tick"):"","tick"+(done?" done":""),'aria-pressed="'+done+'" aria-label="'+(done?"标记未完成":"标记完成")+'：'+esc(db.plans[i].title)+'" data-id="'+i+'"');
+}
+function planProgress(){
+  const list=db.plans.filter(onList),done=list.filter(x=>x.done).length;
+  return '<div class="plan-progress"><div><small>共同完成</small><strong>'+done+' / '+list.length+'</strong></div><progress aria-label="清单完成进度" max="'+(list.length||1)+'" value="'+done+'"></progress><span>'+Math.round(done*100/(list.length||1))+'%</span></div>';
+}
+function plans(){
+  const list=db.plans.map((p,i)=>({...p,i}));
+  const groups=[...new Set(["待完成","已完成",...categories.slice(0,3),...list.filter(onList).map(x=>x.group),ideaGroup])];
+  const {rows,focus,group,chips,controls,pager}=shelf(list,groups,12);
+  const n=list.filter(onList).length;
+  const cards=rows.map(x=>{
+    const id='data-id="'+x.i+'"';
+    return '<article id="item'+x.i+'" class="card panel'+(x.done?" checked":"")+(x.i===focus?" picked":"")+'">'+
+      '<div class="between"><div class="actions">'+(onList(x)?tick(x.i):"")+
+      '<span class="tag kind-'+categories.indexOf(x.group)+'">'+esc(x.done?"已完成":x.group)+'</span>'+
+      '<small>'+esc(x.theme||"其他")+'</small></div>'+
+      (reader?"":icon("edit","edit","编辑"+x.title,id))+'</div>'+
+      '<div class="card-title"><h3>'+esc(x.title)+'</h3></div><p>'+esc(x.note)+'</p>'+
+      (reader||onList(x)?"":btn("adopt",svg("plus")+"加入「想一起」","adopt",id))+
+      '</article>';
+  }).join("");
+  const note=group===ideaGroup&&reader?"从我们聊过的小事里想出的约会点子，还没约定。":group===ideaGroup?"从我们聊过的细节延伸出的点子，还没约定。加入「想一起」后才计入清单。":
+    group==="愿望"?"这里也收着各自提过的小愿望，不一定是两个人已经说好的事。":"";
+  return head("共同约定","清单里有 "+n+" 件事，另有 "+(list.length-n)+" 条约会灵感。",(reader?"":btn("new",svg("plus")+"添加约定")))+
+    planPicker()+planProgress()+'<div class="filters"><div class="chips">'+chips+'</div>'+
+    (note?'<p class="shelf-note">'+note+'</p>':"")+controls+'</div>'+
+    '<div class="grid">'+(cards||empty("这个分类暂时没有条目。"))+'</div>'+pager;
+}
+
+</script>
+<script>
+"use strict";
+// Each link carries a scope. A document uses b0001-001 in URLs, b0001/001 on disk.
+const scopeSlug=scope=>scope.replace("/","-");
+const statLink=(mode,value,scope="all",p=0)=>"stats/"+mode+"/"+scopeSlug(scope)+"/"+p+"/"+encodeURIComponent(value);
+const dashboard=(scope,topic="")=>scope==="all"&&!topic?"stats":statLink("view",topic,scope);
+const pct=(n,total)=>total?(100*n/total).toFixed(1).replace(/\.0$/,"")+"%":"0%";
+const labelFor=id=>"记录 "+pad(docs.findIndex(d=>d.id===id)+1);
+function scopeName(scope){
+  if(scope==="all")return "全部聊天";
+  if(fileById.has(scope))return labelFor(scope);
+  return "第 "+(db.batches.findIndex(b=>b.batch===scope)+1)+" 批";
+}
+function scopeSelect(scope){
+  const option=(id,name)=>'<option value="'+esc(id)+'"'+(scope===id?" selected":"")+'>'+esc(name)+'</option>';
+  return '<label class="select">'+svg("folder")+'<select id="scope" aria-label="统计范围">'+option("all","全部聊天")+
+    db.batches.map((b,i)=>'<optgroup label="第 '+(i+1)+' 批 · '+b.documents.length+' 份">'+option(b.batch,"第 "+(i+1)+" 批全部")+
+      b.documents.map(d=>option(d.id,labelFor(d.id))).join("")+'</optgroup>').join("")+'</select>'+svg("down")+'</label>';
+}
+function ranking(s,scope,topic){
+  const ranks=Metrics.rank(s,db.topics[topic]);
+  const tabs=Object.keys(db.topics).map(g=>link(dashboard(scope,g),g,"chip"+(g===topic?" active":""))).join("");
+  return '<section class="panel chart ranking"><div class="between"><h2>对话里的关键词</h2><small>按行计</small></div>'+
+    '<div class="chips">'+tabs+'</div><div class="ranks">'+
+    ranks.slice(0,8).map(([word,n],i)=>link(statLink("word",word,scope),'<small>'+pad(i+1)+'</small><span>'+esc(word)+'</span><progress aria-hidden="true" max="'+(ranks[0][1]||1)+'" value="'+n+'"></progress><b>'+num(n)+'</b>'+svg("right"),"rank")).join("")+
+    '</div>'+(reader?"":'<form id="checkword" data-scope="'+esc(scope)+'">'+svg("search")+'<input type="search" aria-label="自定义关键词" placeholder="查一个词，比如「好想你」" required maxlength="100"><button class="outline">查次数</button></form>')+
+    '<small class="caption">每行只计一次，点词查看分布。</small></section>';
+}
+function countPanel(s,value,custom){
+  const count=d=>custom?custom[d.id]:d.words[value];
+  const items=s.docs.map(d=>({id:d.id,n:Number(count(d))||0})).filter(d=>d.n>0).sort((a,b)=>b.n-a.n);
+  const total=items.reduce((n,d)=>n+d.n,0);
+  const summary=num(total)+" 行 · "+items.length+" 份记录 · 占可读行的 "+pct(total,s.count);
+  return '<p class="hint">'+summary+'</p><div class="ranks">'+items.map(({id,n})=>
+    '<div class="rank metric-row"><span>'+labelFor(id)+'</span><progress aria-hidden="true" max="'+items[0].n+'" value="'+n+'"></progress><b>'+num(n)+'</b></div>').join("")+'</div>';
+}
+async function showFrequency(scope,word){
+  try{
+    const route=location.hash;
+    const results=await request("/frequency",{word});
+    if(location.hash===route)showSheet("「"+word+"」",countPanel(Metrics.build(Metrics.filter(docs,scope)),word,results));
+  }catch(e){toast(e.message);}
+}
+function drill(s,scope,value){
+  const heading="「"+value+"」";
+  return link(dashboard(scope),svg("back")+" 数据统计","text-link return")+
+    head(heading,scopeName(scope)+" · 按记录分布")+
+    '<div class="panel chart">'+countPanel(s,value)+'</div>';
+}
+function stats(){
+  if(arg==="year")return yearReview();
+  const [mode,slug,,...parts]=arg.split("/"),value=parts.join("/");
+  const requested=slug?.replace("-","/");
+  const scope=fileById.has(requested)||db.batches.some(b=>b.batch===requested)?requested:"all";
+  const s=scope==="all"?allStats:Metrics.build(Metrics.filter(docs,scope));
+  if(mode==="word")return drill(s,scope,value);
+  const topic=Object.hasOwn(db.topics,value)?value:Object.keys(db.topics)[0];
+  const n=s.count;
+  const metrics=[
+    ["pages","聊天总字数",num(s.written),"其中汉字 "+num(s.han)],
+    ["chat","可读行数",num(n),num(s.total)+" 行原始文本"],
+    ["folder","非空白字符",num(s.chars),"含标点和表情标记"],
+    ["plans","表情标记",num(s.emotes),s.emoji.length+" 种方括号表情"],
+  ];
+  return head("数据统计",s.docs.length+" 份聊天记录 · 两人合计",scopeSelect(scope))+
+    '<div class="overview figures">'+metrics.map(([ic,label,v,note])=>'<div class="meter"><span>'+svg(ic)+label+'</span><strong>'+v+'</strong><small>'+esc(note)+'</small></div>').join("")+'</div>'+
+    '<div class="word-breakdown"><span>汉字 <b>'+num(s.han)+'</b></span><span>其他字母 <b>'+num(s.otherLetters)+'</b></span><span>数字 <b>'+num(s.numbers)+'</b></span><small>总字数不计标点、空白和表情</small></div>'+
+    (scope==="all"||scope==="b0001"?'<div class="year-link">'+link("stats/year","翻开 2026 年度手记","text-link")+'</div>':"")+
+    '<div class="stat-layout">'+(scope==="all"||scope==="b0001"?'<section id="trend" class="panel chart">'+trendPanel()+'</section>':"")+
+    ranking(s,scope,topic)+'</div>';
+}
+
+const phases=[
+  ["9 月",16,18],["10 月",12,15,0],["11 月",6,10,1],["12 月",1,5]
+];
+const trends=["总字数","想你","哈哈","晚安"];
+function firstYear(){return Metrics.build(Metrics.filter(docs,"b0001"));}
+function phaseStats([,a,b,part]){
+  const phase=firstYear().docs.flatMap(d=>{
+    const number=Number(d.id.split("/")[1]);
+    if(number===11&&part!=null&&d.parts)return [{...d.parts[part],partial:true}];
+    return number>=a&&number<=b?[d]:[];
+  });
+  return Metrics.build(phase);
+}
+let trendId=0;
+function trendPanel(){
+  const word=trends[trendId];
+  const data=phases.map(phase=>{
+    const s=phaseStats(phase);
+    return trendId?Number(((s.words[word]||0)*100/(s.count||1)).toFixed(2)):s.written;
+  });
+  const top=Math.max(...data,1);
+  return '<h2>从九月聊到年末</h2><div class="chips">'+
+    trends.map((name,i)=>btn("trend",name,"chip"+(i===trendId?" active":""),'aria-pressed="'+(i===trendId)+'" data-id="'+i+'"')).join("")+'</div>'+
+    '<p class="trend-hint">'+(trendId?'包含「'+word+'」的行占可读行的比例':'每月聊天字数')+' · 点柱子看明细</p><div class="periods">'+
+    data.map((v,i)=>{
+      const height=Math.round(100*v/top);
+      return btn("period",'<b>'+num(v)+(trendId?"%":"")+'</b><svg viewBox="0 0 80 106" preserveAspectRatio="none" aria-hidden="true"><rect rx="5" x="10" y="'+(106-height)+'" width="60" height="'+height+'"/></svg><span>'+phases[i][0]+'</span>',"period",'data-id="'+i+'"');
+    }).join("")+'</div><small class="caption">按记录顺序估算月份，混合片段只计入总数。</small>';
+}
+function selectTrend(id){
+  trendId=id;
+  $("#trend").innerHTML=trendPanel();
+  $('#trend button[aria-pressed="true"]').focus({preventScroll:true});
+}
+function openPeriod(id){
+  const p=phases[id],s=phaseStats(p),word=trends[trendId];
+  showSheet(p[0]+" · 阶段小记",'<div class="breakdown"><h3>'+num(s.written)+' 字 · '+num(s.count)+' 行</h3>'+
+    (trendId?'<p>有 '+num(s.words[word]||0)+' 行提到了「'+word+'」。</p>':"")+
+    s.docs.map(d=>link(dashboard(d.id),'<span>'+labelFor(d.id)+(d.partial?' · '+p[0]+'部分':'')+'</span><b>'+num(d.han+d.otherLetters+d.numbers)+' 字</b>',"date-card")).join("")+'</div>');
+}
+function yearReview(){
+  const s=firstYear();
+  const chapter=[
+    ["九月","这段距离，开车要多久？","刚把定位发过去，那头已经说要开车来接我了。","timeline/22"],
+    ["十月","人群里想起一个人","十月十二日，在一桌人的说笑声里，忽然确定了自己的心意。","timeline/62"],
+    ["十一月","前桌和后桌，在一起了","十一月六日。以前坐在同一间教室的两个人，这回隔着太平洋谈起了恋爱。","timeline/7"],
+    ["十二月","一个风雨交加的星期天","耳边是雨声，手边是李若桃。等下次见面，我们一起去取。","timeline/122"]
+  ];
+  return link("stats","回到统计","text-link")+
+    '<section class="year-intro">'+fish()+'<h1>我们的 2026</h1><p>再读一遍，从九月到十二月。</p></section>'+
+    '<div class="chapters">'+chapter.map(([m,h,p,href])=>link(href,'<div><small>'+m+'</small><h2>'+h+'</h2><p>'+p+'</p></div>',"chapter")).join("")+'</div>'+
+    '<div class="year-end"><h2>那些说过很多遍的话</h2><p>最初收下的 '+s.docs.length+' 份记录里，'+
+    '「想你」在 '+num(s.words["想你"]||0)+' 行里出现过，「晚安」有 '+num(s.words["晚安"]||0)+' 行。最长的一次笑，连着打了 '+s.longest+' 个哈。</p>'+
+    '<div class="actions">'+link("letter","读年末的信","btn coral")+link("plans","看看想一起做的事","outline")+'</div></div>';
+}
+
+</script>
+<script>
+"use strict";
+// Shared dates are read-only. Custom dates belong to the local journal or this browser.
+const dateStorage="paperboat:v2:anniversaries";
+const minDay="1900-01-01",maxDay="2099-12-31";
+function validDay(day){
+  return typeof day==="string" && /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+    Number.isFinite(midnight(day)) && iso(midnight(day))===day;
+}
+function validateDayEntry(x){
+  if(!x||!validDay(x.date)||x.date<minDay||x.date>maxDay)
+    throw Error("请选择 1900 到 2099 年之间的有效日期。");
+  if(typeof x.title!=="string"||!x.title.trim()||x.title.length>40)
+    throw Error("请填写纪念日名称，最多 40 个字。");
+  if(typeof x.note!=="string"||x.note.length>300||typeof x.yearly!=="boolean")
+    throw Error("请检查备注和重复设置。");
+}
+function browserDates(){
+  let list;
+  try{list=JSON.parse(localStorage.getItem(dateStorage)??"[]");}
+  catch{throw Error("无法读取本浏览器的纪念日，请检查网站存储设置。");}
+  if(!Array.isArray(list))throw Error("本浏览器的纪念日格式有误。");
+  list.forEach(validateDayEntry);
+  return list;
+}
+function datesOn(items,day){
+  return items.filter(x=>x.date===day || (x.yearly&&x.date<day&&x.date.slice(4)===day.slice(4)));
+}
+function occurrence(x,today){
+  let target=x.date;
+  if(x.yearly&&target<today){
+    // Leap-day anniversaries only happen in years with a real February 29.
+    let year=+today.slice(0,4);
+    do{target=String(year++)+x.date.slice(4);}while(target<today||!validDay(target));
+  }
+  return {...x,target,left:Math.round((midnight(target)-midnight(today))/dayMs)};
+}
+function turnMonth(year,month,step){
+  return iso(Date.UTC(year,month-1+step,1)).slice(0,7);
+}
+function eventCard(x){
+  const time=x.left<0?(-x.left)+" 天前":x.left?"还剩 "+x.left+" 天":"就是今天";
+  return link("calendar/"+x.target,'<div><h3>'+esc(x.title)+'</h3><small>'+dateName(x.target)+
+    '</small></div><b>'+time+'</b>',"date-card");
+}
+function agendaEntry(x){
+  const actions=x.url?link(x.url,x.url==="letter"?"打开信箱":"去看那段时光"):
+    '<div class="anniversary-actions"><small>'+(x.yearly?"每年重复":"仅这一天")+'</small>'+
+    btn("date-edit",svg("edit")+"编辑","sub-button",'data-id="'+x.index+'" aria-label="编辑纪念日：'+esc(x.title)+'"')+'</div>';
+  return '<article><h3>'+esc(x.title)+'</h3>'+(x.note?'<p>'+esc(x.note)+'</p>':"")+actions+'</article>';
+}
+
+let myDates=[],dateIssue="";
+function calendar(){
+  dateIssue="";
+  try{myDates=reader?browserDates():db.anniversaries;}
+  catch(e){dateIssue=e.message;myDates=[];}
+  const items=sharedDates.concat(myDates.map((x,index)=>({...x,index,url:null})));
+  const now=suzhouToday();
+  const requested=arg.length===7?arg+"-01":arg;
+  const picked=validDay(requested)&&requested>=minDay&&requested<=maxDay?requested:now;
+  const year=+picked.slice(0,4),month=+picked.slice(5,7),key=picked.slice(0,7);
+  const skip=(new Date(midnight(key+"-01")).getUTCDay()+6)%7;
+  const last=new Date(Date.UTC(year,month,0)).getUTCDate();
+  const selected=datesOn(items,picked),monthGroup=year+" 年 "+month+" 月";
+  const stage=db.timeline.filter(t=>t.group===monthGroup);
+  const squares=Array.from({length:skip},()=>"<i></i>").join("")+Array.from({length:last},(_,n)=>{
+    const k=key+"-"+pad(n+1),entries=datesOn(items,k);
+    const label=[dateName(k),...entries.map(x=>x.title)].join(" · ");
+    return '<a href="#calendar/'+k+'" aria-label="'+esc(label)+'" class="day'+(k===now?" today":"")+
+      (k===picked?" chosen":"")+(entries.length?" special":"")+'"'+(k===picked?' aria-current="date"':"")+'>'+
+      (n+1)+(entries.length?svg("plans"):"")+'</a>';
+  }).join("");
+  const sorted=items.map(x=>occurrence(x,now)).sort((a,b)=>a.left-b.left);
+  const past=sorted.filter(x=>x.left<0).reverse();
+  const add=btn("date-add",svg("plus")+"添加纪念日","btn",'data-date="'+picked+'"');
+  return head("我们的日历","按苏州时间，记住两个人的日子。",link("calendar","今天","outline")+add)+
+    (dateIssue?'<p role="alert">'+esc(dateIssue)+'</p>':"")+
+    '<div class="calendar-layout"><div class="panel dates"><div class="between">'+(key==="1900-01"?"<span></span>":link("calendar/"+turnMonth(year,month,-1),"上个月"))+
+    '<h2>'+monthGroup+'</h2>'+(key==="2099-12"?"<span></span>":link("calendar/"+turnMonth(year,month,1),"下个月"))+'</div>'+
+    '<div class="month-grid">'+"一二三四五六日".split("").map(d=>"<small>"+d+"</small>").join("")+squares+'</div>'+
+    '<div class="agenda"><small>'+dateName(picked)+'</small>'+
+    (selected.length?selected.map(agendaEntry).join(""):'<p class="free-day">这一天还没有纪念日。</p>')+
+    (stage.length?link("timeline/g/"+encodeURIComponent(monthGroup),"这个月的时光 · "+stage.length+" 件","month-stories"):"")+'</div></div>'+
+    '<aside class="upcoming"><h2>下一次纪念日</h2>'+sorted.filter(x=>x.left>=0).map(eventCard).join("")+
+    (past.length?'<details class="past-dates"><summary>过去的纪念日 · '+past.length+'</summary>'+past.map(eventCard).join("")+'</details>':"")+
+    '<div class="panel city-card"><div class="clocks">'+clocks()+'</div><small>两座城市，同一刻</small></div></aside></div>';
+}
+
+function openDateEditor(day,index=null){
+  if(dateIssue)throw Error(dateIssue);
+  const x=index===null?{date:day,title:"",note:"",yearly:true}:myDates[index];
+  if(!x)throw Error("找不到这条纪念日，请刷新。");
+  editing={type:"anniversaries",index,original:myDates};
+  const heading=index===null?"添加纪念日":"编辑纪念日";
+  editor.innerHTML='<div class="between"><h2 id="date-heading">'+heading+'</h2>'+icon("close","close","关闭")+'</div>'+
+    field("纪念日名称","title",x.title,'placeholder="例如：第一次一起看海" required maxlength="40"')+
+    field("日期","date",x.date,'type="date" min="'+minDay+'" max="'+maxDay+'" required')+
+    '<label class="row"><input name="yearly" type="checkbox" '+(x.yearly?"checked":"")+'>每年重复</label>'+
+    '<label>备注（选填）<textarea rows="3" name="note" maxlength="300" placeholder="写下这一天想记住的事">'+esc(x.note)+'</textarea></label>'+
+    '<p id="error" role="alert"></p><div class="actions">'+
+    (index===null?"":btn("date-remove","删除","sub-button"))+btn("close","取消","outline")+
+    '<button type="submit" class="btn">保存</button></div>';
+  modal.setAttribute("aria-labelledby","date-heading");
+  modal.addEventListener("close",()=>modal.removeAttribute("aria-labelledby"),{once:true});
+  modal.showModal();
+  editor.elements.title.focus();
+}
+async function submitDate(data){
+  const {index,original,remove}=editing;
+  const x=remove?original[index]:{title:data.get("title").trim(),date:data.get("date"),
+    note:data.get("note").trim(),yearly:data.has("yearly")};
+  if(!remove){
+    validateDayEntry(x);
+    if(sharedDates.some(y=>y.title===x.title&&y.date===x.date)||
+       original.some((y,i)=>i!==index&&y.title===x.title&&y.date===x.date))
+      throw Error("这一天已经有同名纪念日了。");
+  }
+  if(reader){
+    const list=browserDates();
+    if(JSON.stringify(list)!==JSON.stringify(original))
+      throw Error("纪念日已在其他页面更新，请刷新后重试。");
+    if(remove)list.splice(index,1);
+    else if(index===null)list.push(x);
+    else list[index]=x;
+    try{localStorage.setItem(dateStorage,JSON.stringify(list));}
+    catch{throw Error("保存失败，请检查浏览器存储权限和剩余空间。");}
+  }else{
+    await save({...x,type:"anniversaries",index,remove:!!remove});
+  }
+  modal.close();
+  if(remove)draw(true);
+  else navigate("calendar/"+x.date);
+  toast(remove?"已删除纪念日":"纪念日已保存");
+}
+function confirmDateRemoval(){
+  const x=editing.original[editing.index];
+  editing.remove=true;
+  editor.innerHTML='<h2 id="date-heading">删除纪念日？</h2><p class="muted">确定删除「'+esc(x.title)+
+    '」吗？'+(x.yearly?"之后每年也不再标记这一天。":"")+'</p><p id="error" role="alert"></p><div class="actions">'+
+    btn("close","取消","outline")+'<button type="submit" class="btn coral">确认删除</button></div>';
+  editor.querySelector('[data-action="close"]').focus();
+}
+
+</script>
+<script>
+"use strict";
+const sharedDates=[
+ ["2026-11-06","在一起的日子","十一月六日，我们正式在一起了。","timeline/7"],
+ ["2026-10-12","确定喜欢你的那天","那天没有发生什么特别的事，只是做着自己的事，也一直想到你。","timeline/62"],
+ ["2026-12-31","给 Maggie 的新年信","两页纸，最后写下年年有余，年年有宇。","letter"],
+ ["2027-01-01","一起迎新年","从前就有的习惯，今年也照旧。","timeline/11"]
+].map(([date,title,note,url])=>({date,title,note,url,yearly:true}));
+const dayMs=86400000;
+const iso=d=>new Date(d).toISOString().slice(0,10);
+const midnight=s=>Date.parse(s+"T00:00:00Z");
+function suzhouToday(){
+  const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const obj=Object.fromEntries(parts.map(o=>[o.type,o.value]));
+  return [obj.year,obj.month,obj.day].join("-");
+}
+const dateName=key=>key.slice(0,4)+" 年 "+Number(key.slice(5,7))+" 月 "+Number(key.slice(-2))+" 日";
+function fish(){
+  return '<span class="minnow" aria-hidden="true"></span>';
+}
+function bunny(alt=""){
+  return '<img class="bunny" src="./fish-bunny.png" width="448" height="448" alt="'+alt+'">';
+}
+function datePickerButton(){
+  return btn("pick-plan",bunny()+"抽个约会","sub-button date-pick");
+}
+function home(){
+  const n=db.plans.filter(onList).length, d=suzhouToday();
+  const days=Math.floor((midnight(d)-midnight(sharedDates[0].date))/dayMs)+1;
+  const latest=orderedMoments().reverse().slice(0,3);
+  const next=db.plans.map((x,i)=>({...x,i})).filter(x=>!x.done&&onList(x)).slice(0,3);
+  return '<section class="intro"><div class="intro-copy"><div class="since">SINCE　2026.11.06</div>'+
+    '<h1>Maggie <i>&amp;</i> 我</h1>'+
+    '<div class="actions">'+link("letter",svg("letter")+"拆开新年信","btn")+link("timeline","翻阅时光","outline")+'</div>'+
+    '<div class="clocks">'+clocks()+'</div></div>'+
+    '<div class="fish-friends" role="img" aria-label="戴蝴蝶结的小猫趴在一条蓝鱼上，另一条小蓝鱼游了过来">'+
+      '<span class="cat"></span><span class="bubbles"></span><span class="friend"></span></div></section>'+
+    '<section class="totals">'+[
+      ["在一起的第",Math.max(0,days),"天","calendar"],
+      ["记下的时光",db.timeline.length,"件","timeline"],
+      ["一起写下的字",num(allStats.written),"字","stats"],
+      ["约定与心愿",n,"件","plans"]
+    ].map(([label,v,u,to])=>link(to,'<span>'+label+'</span><strong>'+v+'<em>'+u+'</em></strong>',"total")).join("")+'</section>'+
+    '<div class="duet"><section><div class="bar"><h2>最近的时光</h2>'+btn("pick-memory","随手翻一件","sub-button")+'</div>'+
+    latest.map(x=>link("timeline/"+x.i,'<span>'+esc(x.title)+'</span><small>'+esc(x.group.replace(/^2026 年 /,""))+'</small>',"line-item")).join("")+'</section>'+
+    '<section><div class="bar"><h2>下次见面</h2>'+datePickerButton()+'</div>'+
+    (next.map(x=>'<div class="wish-row">'+(reader?"":tick(x.i))+link("plans/"+x.i,'<span>'+esc(x.title)+'</span><small>'+esc(x.theme)+'</small>',"line-item")+'</div>').join("")||link("plans","看看完成的约定"))+'</section></div>'+
+    link("stats/year",'<span>我们的 2026</span><small>翻开年度手记</small>',"almanac");
+}
+function refreshTime(){
+  if(!db)return;
+  if(lastDate!==suzhouToday()){lastDate=suzhouToday();if(["home","calendar"].includes(page))draw(true);}
+  document.querySelectorAll(".clocks").forEach(c=>c.innerHTML=clocks());
+}
+function timeStrip(view,order){
+  return '<div class="ribbon">'+link("calendar",svg("calendar")+"纪念日历","sub-button")+
+   btn("pick-memory","随手翻一件","sub-button")+'<div class="actions">'+view+order+'</div></div>';
+}
+function planPicker(){
+  return '<div class="ribbon">'+datePickerButton()+link("calendar",svg("calendar")+"看看日历","sub-button")+'</div>';
+}
+let previousChoice=-1;
+function randomPlan(){
+  const items=db.plans.map((x,i)=>({...x,i})).filter(x=>onList(x)&&!x.done);
+  if(!items.length){toast("清单里的事都完成了。");return;}
+  const pool=items.length===1?items:items.filter(x=>x.i!==previousChoice);
+  const x=pool[Math.floor(Math.random()*pool.length)];
+  previousChoice=x.i;
+  showSheet("这次做什么？",'<div class="pick">'+bunny("一条在水下吐泡泡的兔子鱼")+'<small>'+esc(x.group)+" · "+esc(x.theme)+'</small><h3>'+esc(x.title)+'</h3><p>'+esc(x.note)+'</p><div class="actions">'+
+    link("plans/"+x.i,"去清单看看","btn")+(items.length>1?btn("pick-plan","换一件","outline"):"")+"</div></div>");
+}
+
+let lastDate=suzhouToday();
+function letterSource(n){
+  return document.getElementById("scan-"+n)?.textContent||"./letter-"+n+".png";
+}
+function letter(){
+  const n=Number(arg);
+  if(n!==1&&n!==2)return '<section class="postbox">'+
+    '<div class="salute">2026 年 12 月 31 日</div><h1>给 Maggie 的新年信</h1>'+
+    '<a class="envelope" href="#letter/1" aria-label="拆开信封"><span class="enclosed">亲爱的 Maggie，展信佳。</span>'+
+    '<span class="fold"></span><span class="flap"></span><span class="bunny-stamp">'+bunny()+'</span>'+
+    '<i class="wax">'+fish()+'</i><b>To Maggie</b></a>'+
+    link("letter/1",svg("letter")+"拆开信封","btn coral")+'<p>两页手写信　·　从圣迭戈寄往苏州</p></section>';
+  return '<section class="letter-view"><div class="page-tools">'+link("letter",svg("letter")+"收起","sub-button")+
+    '<span>新年信　'+n+' / 2</span>'+btn("zoom",svg("zoom")+"放大看","sub-button",'aria-pressed="false"')+
+    '</div><div class="paper-window" tabindex="0" aria-label="手写信">'+
+    '<img fetchpriority="high" class="letter-page" src="'+letterSource(n)+'" alt="给 Maggie 的新年信原件，第 '+n+' 页" width="1344" height="1792"></div>'+
+    '<div class="page-foot">'+(n===1?link("letter/2","读下一页","btn"):link("letter/1","读上一页","outline")+link("letter","合上信封","btn"))+'</div></section>';
+}
+function zoomLetter(ev){
+  const box=$(".paper-window"),img=$(".letter-page");
+  if(!box)return;
+  const p=img.getBoundingClientRect(),x=ev?(ev.clientX-p.left)/p.width:.5,y=ev?(ev.clientY-p.top)/p.height:0;
+  const zoom=box.classList.toggle("zoomed");
+  const b=$('[data-action="zoom"]');
+  b.setAttribute("aria-pressed",String(zoom));
+  b.innerHTML=zoom?svg("minimize")+"缩小":svg("zoom")+"放大看";
+  box.scrollLeft=zoom?img.width*x-box.clientWidth/2:0;
+  box.scrollTop=zoom?img.height*y-box.clientHeight/2:0;
+}
+function positionLetter(){
+  const box=$(".paper-window");
+  if(!box)return;
+  const n=Number(arg);
+  let start;
+  const turn=(dir)=>{if(n+dir>=1&&n+dir<=2)navigate("letter/"+(n+dir));};
+  const scan=box.querySelector("img");
+  scan.addEventListener("click",zoomLetter);
+  function retryScan(){
+    if(!scan.isConnected||scan.dataset.retried||scan.src.startsWith("data:"))return;
+    scan.dataset.retried="1";
+    scan.src=letterSource(n)+"?retry=1";
+  }
+  scan.addEventListener("error",retryScan,{once:true});
+  if(scan.complete&&!scan.naturalWidth)retryScan();
+  box.addEventListener("touchstart",ev=>{start=ev.touches.length===1?ev.touches[0]:null;},{passive:true});
+  box.addEventListener("touchend",ev=>{
+    if(!start||box.classList.contains("zoomed")||window.visualViewport?.scale>1)return;
+    const end=ev.changedTouches[0],dx=end.clientX-start.clientX,dy=end.clientY-start.clientY;
+    if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.4)turn(dx<0?1:-1);
+    start=null;
+  },{passive:true});
+  const next=new Image();
+  next.fetchPriority="low";next.src=letterSource(3-n);
+}
+function keepsakeAction(b){
+  const id=Number(b.dataset.id);
+  switch(b.dataset.action){
+    case "pick-plan":randomPlan();break;
+    case "pick-memory":{
+      const next=db.timeline.map((x,i)=>i).filter(i=>String(i)!==arg);
+      if(next.length)navigate("timeline/"+next[Math.floor(Math.random()*next.length)]);
+      break;
+    }
+    case "zoom":zoomLetter();break;
+    case "trend":selectTrend(id);break;
+    case "period":openPeriod(id);break;
+    default:return false;
+  }
+  return true;
+}
+function initKeepsakes(){
+  window.addEventListener("keydown",e=>{
+    if(e.metaKey||e.altKey||e.ctrlKey||e.defaultPrevented||$("dialog[open]")||!$(".paper-window"))return;
+    if(e.key==="Escape")navigate("letter");
+    if(!$(".paper-window.zoomed")){
+      if(e.key==="ArrowRight"&&arg==="1")navigate("letter/2");
+      if(e.key==="ArrowLeft"&&arg==="2")navigate("letter/1");
+    }
+  });
+}
+
+</script>
+<script>
+"use strict";
+const $ = s=>document.querySelector(s);
+const reader=document.documentElement.dataset.edition==="reader";
+const title={home:"首页",timeline:"时光",plans:"约定",calendar:"日历",stats:"统计",letter:"信箱"};
+document.body.classList.toggle("reading",reader);
+const paths = {
+ calendar:"M4 5h16v16H4zM8 3v4M16 3v4M4 10h16M9 14h1M14 14h1M9 17h1",
+ letter:"M2 5h20v14H2zM3 6l9 7 9-7M3 18l6-6m12 6-6-6",
+ shuffle:"M3 6h2c6 0 7 12 14 12M3 18h2c3 0 4-2 5-4m4-5q2-3 5-3m-2-3 3 3-3 3m0 6 3 3-3 3",
+ zoom:"M20 20l-5-5M10 4a6 6 0 1 0 0 12 6 6 0 1 0 0-12M7 10h6m-3-3v6",
+ minimize:"M20 20l-5-5M10 4a6 6 0 1 0 0 12 6 6 0 1 0 0-12M7 10h6",
+ stats:"M4 20V9h4v11zm7 0V3h4v17zm7 0v-8h3v8z",
+ settings:"M5 6h14M3 12h18M7 18h10",save:"M6 3h12v18l-6-4-6 4zM9 9l2 2 4-4",
+ sort:"M7 20V4L3 8m14-4v16l4-4M7 4l4 4m6 12-4-4",
+ right:"m9 5 7 7-7 7",down:"m5 9 7 7 7-7",pluscircle:"M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12h8m-4-4v8",
+ sun:"M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2",
+ moon:"M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
+ pages:"M12 6c-2-2-6-2-10-2v15c3-1 7-1 10 1 3-2 7-2 10-1V4c-4 0-8 0-10 2Zm0 0v14",
+ folder:"M2 7V4h7l3 3h10v13H2ZM2 10h20",
+ home:"M3 10 12 3l9 7v10H3Zm6 10v-7h6v7",
+ chat:"M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-9l-6 4v-4H3V6a2 2 0 0 1 2-2ZM7 9h10M7 13h6",
+ timeline:"M5 5A9 9 0 1 1 3 13M5 1v5H1m11 1v6l4 2",
+ people:"M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21a8 7 0 1 1 16 0",
+ plans:"M12 21 4 13C-2 6 6 0 12 7c6-7 14-1 8 6Z",
+ search:"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6",
+ arrow:"M4 12h16m-6-6 6 6-6 6",plus:"M12 4v16M4 12h16",edit:"M5 15 17 3l4 4L9 19l-6 2Zm9-9 4 4",
+ close:"m6 6 12 12M6 18 18 6",tick:"m4 12 6 6L21 6",
+ upload:"M12 16V3m-5 5 5-5 5 5M4 16v5h16v-5",back:"M20 12H4m6-6-6 6 6 6"
+};
+const svg = k => ['right','back','arrow'].includes(k)?'': '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'"/></svg>';
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = (to,txt,c="text-link")=>'<a class="'+c+'" href="#'+esc(to)+'">'+txt+'</a>';
+const btn = (action,txt,c="btn",attrs="")=>'<button type="button" class="'+c+'" data-action="'+action+'" '+attrs+'>'+txt+'</button>';
+
+const num=n=>Number(n).toLocaleString("en-US");
+const pad=n=>String(n).padStart(2,"0");
+const icon=(action,key,label,attrs="")=>btn(action,svg(key),"icon-button",'aria-label="'+esc(label)+'" title="'+esc(label)+'" '+attrs);
+const head=(name,sub,action="",kicker="")=>'<div class="headline"><div>'+(kicker?'<div class="eyebrow">'+esc(kicker)+'</div>':"")+'<h1>'+esc(name)+'</h1><p>'+esc(sub)+'</p></div><div class="actions">'+action+'</div></div>';
+const empty=(msg="还没有内容。")=>'<div class="empty">'+svg("pages")+'<span>'+esc(msg)+'</span></div>';
+const groupTitle=(name,to="",label="查看全部")=>'<div class="bar"><h2>'+esc(name)+'</h2>'+(to?link(to,esc(label)+svg("arrow")):"")+'</div>';
+const nav=$("nav"), modal=$("#modal"), editor=$("#editor"), main=$("#page"), query=$("#query"),finder=$("#finder"),sheet=$("#sheet");
+let db, docs, page, arg, total, allStats, statusTimer, fileById;
+const getPref=(key,fallback="")=>{try{return localStorage.getItem("paperboat:v2:"+key)||fallback;}catch{return fallback;}};
+function setPref(key,val){try{localStorage.setItem("paperboat:v2:"+key,val);}catch{toast("当前浏览器不能保存偏好。");}}
+nav.innerHTML=Object.entries(title).map(([k,n])=>'<a class="nav-link" aria-label="'+n+'" href="#'+k+'">'+n+'</a>').join("");
+$(".search-btn").innerHTML=svg("search")+'<span>搜索</span>';
+if(reader)$("#bring").remove();
+else $("#bring").innerHTML=svg("upload");
+$("#search").insertAdjacentHTML("afterbegin",svg("search"));
+function toast(s){
+  clearTimeout(statusTimer);$("#toast").textContent=s;
+  statusTimer=setTimeout(()=>$("#toast").textContent="",3500);
+}
+function setupMusic(){
+  const audio=$("#new-year-audio"), button=$("#music-toggle");
+  audio.volume=0.5;
+  // Browsers that block sound on entry may allow it during a normal first tap.
+  const triggers=["click","touchend","keydown","WeixinJSBridgeReady"];
+  const options={capture:true,passive:true};
+  function stopRetrying(){
+    for(const name of triggers)document.removeEventListener(name,retry,options);
+  }
+  function retry(event){
+    if(!button.contains(event.target)&&audio.paused&&!audio.error)play(true);
+  }
+  async function play(automatic){
+    try{
+      await audio.play();
+    }catch(err){
+      if(err.name==="AbortError")return;
+      reflect();
+      if(!automatic)toast("音乐暂时没能播放，请稍后再试。");
+    }
+  }
+  function reflect(){
+    const active=!audio.paused&&!audio.error;
+    button.classList.toggle("playing",active);
+    const label=(active?"暂停":"播放")+"新年音乐《零点的来信》";
+    button.title=label;
+    button.setAttribute("aria-label",label);
+  }
+  audio.addEventListener("playing",()=>{
+    stopRetrying();
+    reflect();
+  });
+  audio.addEventListener("pause",reflect);
+  audio.addEventListener("error",reflect);
+  button.addEventListener("click",()=>{
+    stopRetrying();
+    if(!audio.paused&&!audio.error){
+      audio.pause();
+      return;
+    }
+    if(audio.error)audio.load();
+    play(false);
+  });
+  if(audio.paused){
+    for(const name of triggers)document.addEventListener(name,retry,options);
+    play(true);
+  }else reflect();
+}
+setupMusic();
+async function load(){
+  const embedded=reader&&$("#journal-data");
+  if(embedded)db=JSON.parse(embedded.textContent);
+  else{
+    const resp=await fetch(reader?"./journal.json":"/data",{cache:"no-store"});
+    const json=await resp.json();
+    if(!resp.ok)throw Error(json.error||"读取失败");
+    db=json;
+  }
+  docs=db.batches.flatMap(b=>b.documents);
+  fileById=new Map(docs.map(d=>[d.id,d]));
+  allStats=Metrics.build(docs);total=allStats.total;
+  $("#count").textContent="Maggie 手记　 /　 苏州与圣迭戈";
+  $(".local").textContent=reader?"只读手记":"本机手记";
+}
+function showSheet(name,body,wide=false){
+  sheet.className=wide?"wide":"";
+  sheet.innerHTML='<div class="sheet-head between"><h2 id="sheetTitle">'+esc(name)+'</h2>'+icon("close","close","关闭")+'</div><div class="sheet-body">'+body+'</div>';
+  if(!sheet.open)sheet.showModal();
+  sheet.scrollTop=0;
+}
+async function request(path,v){
+  if(reader)throw Error("这是只读版。");
+  const res=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json","X-Paperboat":db.nonce},body:JSON.stringify({...v,version:db.version})});
+  const json=await res.json();
+  if(!res.ok)throw Error(json.error||"未能保存。");
+  return json.result;
+}
+async function save(v){
+  const result=await request("/update",v);
+  await load();return result;
+}
+editor.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const submit=editor.querySelector('[type="submit"]');submit.disabled=true;
+  const data=new FormData(editor);
+  const obj={...Object.fromEntries(data),...editing,done:data.has("done")};
+  const type=obj.type;
+  try{
+    if(type==="anniversaries"){
+      await submitDate(data);
+      return;
+    }
+    if(type==="import"){
+      obj.files=[];
+      let size=0;
+      for(const f of data.getAll("files")){
+        size+=f.size;
+        if(size>8388608)throw Error("文件过大，请分批导入。");
+        const bytes=new Uint8Array(await f.arrayBuffer());
+        let str="";
+        for(let i=0;i<bytes.length;i+=16384)str+=String.fromCharCode(...bytes.subarray(i,i+16384));
+        obj.files.push({name:f.name,data:btoa(str)});
+      }
+    }
+    const result=await save(obj);
+    modal.close();
+    if(type==="import"){navigate("stats");toast(result);}
+    else{navigate(type+"/"+(obj.index??db[type].length-1));toast(result);}
+  }catch(e){$("#error").textContent=e.message;}
+  finally{submit.disabled=false;}
+});
+function navigate(hash){
+  if(location.hash==="#"+hash)draw();else location.hash=hash;
+}
+function field(label,name,value="",attr=""){
+  return '<label>'+label+'<input name="'+name+'" value="'+esc(value)+'" '+attr+'></label>';
+}
+function area(label,name,value="",rows=4){
+  return '<label>'+label+'<textarea rows="'+rows+'" name="'+name+'" required>'+esc(value)+'</textarea></label>';
+}
+let editing;
+function openForm(type,index=null){
+  editing={type,index};
+  let body="",heading=index===null?"添加条目":"编辑条目";
+  if(type==="import"){
+    heading="导入聊天";
+    body='<p class="muted">选择 UTF-8 的 TXT，支持多选。相同文件跳过，部分重叠的内容按原样保留。不推送到远端。</p>'+
+      field("选择文件 · 合计最多 8 MB","files","",'type="file" accept=".txt" multiple required')+
+      field("批次说明（可选）","note","",'placeholder="例如：一月上旬，按导出顺序" maxlength="300"')+
+      '<p class="muted">完整原件保存在本机。阅读副本仅按规则遮盖部分敏感信息，同步前仍需人工检查。</p>';
+  }else{
+    const x=index===null?{}:db[type][index];
+    const kinds=[...new Set([...categories,...db.plans.map(p=>p.group)])];
+    const grouping=type==="plans"
+      ?'<label>分类<select name="group">'+kinds.map(k=>option(k,k,k===(x.group||"想一起"))).join("")+'</select></label>'
+      :field("时间或阶段","group",x.group,'list="stages" maxlength="80" required')+
+       '<datalist id="stages">'+[...new Set(db.timeline.map(t=>t.group))].map(g=>option(g,g)).join("")+'</datalist>';
+    editing.ref=x.ref||"";
+    body=field("标题","title",x.title,'maxlength="80" required')+grouping+
+      '<label>主题<select name="theme">'+themes.map(t=>option(t,t,t===(x.theme||"其他"))).join("")+'</select></label>'+
+      area("笔记","note",x.note)+
+      (type==="plans"?'<label class="row"><input type="checkbox" name="done" '+(x.done?"checked":"")+'>已完成</label>':"");
+  }
+  editor.innerHTML='<div class="between"><h2>'+heading+'</h2>'+btn("close",svg("close"),"icon-button",'aria-label="关闭"')+'</div>'+body+'<p id="error" role="alert"></p><div class="actions">'+btn("close","取消","outline")+'<button class="btn" type="submit">'+(type==="import"?"导入本机":"保存到本机")+'</button></div>';
+  if(type==="plans"){
+    const done=editor.elements.done,group=editor.elements.group;
+    const syncDone=()=>{
+      done.disabled=group.value===ideaGroup;
+      if(done.disabled)done.checked=false;
+    };
+    group.addEventListener("change",syncDone);
+    syncDone();
+  }
+  modal.showModal();
+}
+
+function openSearch(){
+  if(finder.open||modal.open||sheet.open)return;
+  $("#quick").innerHTML='<div class="between"><small>常用搜索</small>'+icon("close","close","关闭搜索")+'</div><div class="chips">'+["高中","森林公园","泰山","下雪","环球"].map(q=>link("search/0/"+encodeURIComponent(q),q,"chip")).join("")+'</div>';
+  finder.showModal();query.focus();query.select();
+}
+function search(){
+  const word=arg.trim(), q=word.toLocaleLowerCase();
+  if(!q)return head("搜索","输入想找的字词。");
+  const matches=[];
+  function check(s,url,info,aux=""){
+    let i=s.toLocaleLowerCase().indexOf(q);
+    if(i<0)return;
+    matches.push({s,i,url,info,aux});
+  }
+  for(const k of ["timeline","plans"]){
+    db[k].forEach((x,i)=>check([x.title,x.note,x.group,x.theme].filter(Boolean).join(" · "),k+"/"+i,title[k]+" · "+x.title));
+  }
+  const index=Math.min(Math.max(0,parseInt((location.hash.split("/")[1]),10)||0),Math.max(0,Math.floor((matches.length-1)/40)));
+  const jump=p=>"search/"+p+"/"+encodeURIComponent(word);
+  const roll='<div class="between">'+(index?link(jump(index-1),"上一页"):"<span></span>")+'<small>第 '+(index+1)+' / '+Math.max(1,Math.ceil(matches.length/40))+' 页</small>'+(matches.length>(index+1)*40?link(jump(index+1),"下一页"):"<span></span>")+'</div>';
+  return head("搜索「"+word+"」","共 "+num(matches.length)+" 处结果 · 时光和约定")+
+    (matches.length?roll+'<div class="panel results">'+matches.slice(index*40,index*40+40).map(({s,i,url,info,aux})=>link(url,
+      '<small>'+esc(info)+'</small><div>'+(i>45?"…":"")+esc(s.slice(Math.max(0,i-45),i))+'<mark>'+esc(s.slice(i,i+word.length))+'</mark>'+esc(s.slice(i+word.length,i+word.length+90))+(s.length>i+word.length+90?"…":"")+'</div><div class="muted">'+esc(aux)+'</div>',"hit")).join("")+"</div>"+roll:empty("没找到相同的字词，试试更短的说法。"));
+}
+
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-action]");
+  if(!b||!db)return;
+  const i=Number(b.dataset.id);
+  try{
+    if(reader&&["toggle","adopt","edit","new","import"].includes(b.dataset.action))return;
+    if(keepsakeAction(b))return;
+    switch(b.dataset.action){
+      case "date-add":openDateEditor(b.dataset.date);break;
+      case "date-edit":openDateEditor(null,i);break;
+      case "date-remove":confirmDateRemoval();break;
+      case "adopt":
+        b.disabled=true;
+        await save({...db.plans[i],type:"plans",index:i,group:"想一起",done:false});
+        draw(true);toast("已加入「想一起」，可以在编辑里改回灵感。");break;
+      case "toggle":
+        b.disabled=true;
+        await save({...db.plans[i],type:"plans",index:i,done:!db.plans[i].done});
+        draw(true);toast(db.plans[i].done?"已记为完成。":"已放回待完成。");break;
+      case "edit":openForm(page,i);break;
+      case "new":openForm(page);break;
+      case "import":openForm("import");break;
+      case "close":b.closest("dialog").close();break;
+      case "search":openSearch();break;
+      case "order":
+        setPref("timeorder",getPref("timeorder","desc")==="desc"?"asc":"desc");
+        draw(true);break;
+      case "density":
+        setPref("timeline",getPref("timeline")==="compact"?"detail":"compact");
+        draw(true);break;
+    }
+  }catch(e){toast(e.message);}finally{b.disabled=false;}
+});
+$("#search").addEventListener("submit",e=>{
+  e.preventDefault();
+  if(query.value.trim()){finder.close();navigate("search/0/"+encodeURIComponent(query.value.trim()));}
+});
+for(const popup of [finder,sheet]){
+  popup.addEventListener("click",e=>{
+    if(e.target.closest("a"))popup.close();
+    if(e.target===popup){
+      const r=popup.getBoundingClientRect();
+      if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close();
+    }
+  });
+}
+main.addEventListener("submit",e=>{
+  const form=e.target;
+  e.preventDefault();
+  const value=form.querySelector("input").value.trim();
+  if(!value)return;
+  if(form.id==="checkword")showFrequency(form.dataset.scope,value);
+});
+main.addEventListener("change",e=>{
+  if(e.target.matches("select[data-jump]"))navigate(e.target.value);
+  if(e.target.id==="scope")navigate(dashboard(e.target.value,arg.split("/")[3]||""));
+});
+window.addEventListener("keydown",e=>{
+  if(db&&(e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){
+    e.preventDefault();openSearch();
+  }
+});
+window.addEventListener("hashchange",()=>{
+  if(finder.open)finder.close();
+  if(sheet.open)sheet.close();
+  if(db)draw();
+});
+function draw(keep=false){
+  if(/^#(?:chat|letters|people|album)(?:\/|$)/.test(location.hash))history.replaceState(null,"","#home");
+  const [first,...rest]=location.hash.slice(1).split("/");
+  page=Object.hasOwn(title,first)||first==="search"?first:"home";
+  if(page==="search")rest.shift();
+  const raw=rest.join("/");
+  try{arg=(page==="timeline"||page==="plans")&&raw.startsWith("browse?")?raw:decodeURIComponent(raw);}catch{arg="";}
+  const i=Object.keys(title).indexOf(page);
+  Array.from(nav.children).forEach((el,n)=>{el.classList.toggle("sel",n===i);if(n===i)el.setAttribute("aria-current","page");else el.removeAttribute("aria-current");});
+  query.value=page==="search"?arg:"";
+  document.title=(title[page]||"搜索")+" · Maggie 手记";
+  main.innerHTML=({home,timeline,stats,plans,search,calendar,letter}[page])();
+  if(page==="letter")positionLetter();
+  if(!keep){
+    window.scrollTo(0,0);
+    const focus=(/^\d+$/.test(arg)?$("#item"+arg):null);
+    if(focus)focus.scrollIntoView({block:"center"});
+  }
+  for(const chip of main.querySelectorAll(".chip.active")){
+    const strip=chip.parentElement;
+    if(strip.scrollWidth>strip.clientWidth){
+      strip.scrollLeft=chip.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-chip.offsetWidth)/2;
+    }
+  }
+}
+
+setInterval(refreshTime,15000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshTime()});
+load().then(()=>{initKeepsakes();draw()}).catch(e=>{main.textContent="无法打开资料库："+e.message;});
+
+</script>
 </body>
 </html>
