@@ -54,6 +54,24 @@ function toast(s){
 function setupMusic(){
   const audio=$("#new-year-audio"), button=$("#music-toggle");
   audio.volume=0.5;
+  // Browsers that block sound on entry may allow it during a normal first tap.
+  const triggers=["click","touchend","keydown","WeixinJSBridgeReady"];
+  const options={capture:true,passive:true};
+  function stopRetrying(){
+    for(const name of triggers)document.removeEventListener(name,retry,options);
+  }
+  function retry(event){
+    if(!button.contains(event.target)&&audio.paused&&!audio.error)play(true);
+  }
+  async function play(automatic){
+    try{
+      await audio.play();
+    }catch(err){
+      if(err.name==="AbortError")return;
+      reflect();
+      if(!automatic)toast("音乐暂时没能播放，请稍后再试。");
+    }
+  }
   function reflect(){
     const active=!audio.paused&&!audio.error;
     button.classList.toggle("playing",active);
@@ -61,23 +79,25 @@ function setupMusic(){
     button.title=label;
     button.setAttribute("aria-label",label);
   }
-  audio.addEventListener("playing",reflect);
+  audio.addEventListener("playing",()=>{
+    stopRetrying();
+    reflect();
+  });
   audio.addEventListener("pause",reflect);
   audio.addEventListener("error",reflect);
-  button.addEventListener("click",async()=>{
+  button.addEventListener("click",()=>{
+    stopRetrying();
     if(!audio.paused&&!audio.error){
       audio.pause();
       return;
     }
     if(audio.error)audio.load();
-    try{
-      await audio.play();
-    }catch(err){
-      if(err.name==="AbortError")return;
-      reflect();
-      toast("音乐暂时没能播放，请稍后再试。");
-    }
+    play(false);
   });
+  if(audio.paused){
+    for(const name of triggers)document.addEventListener(name,retry,options);
+    play(true);
+  }else reflect();
 }
 setupMusic();
 async function load(){
