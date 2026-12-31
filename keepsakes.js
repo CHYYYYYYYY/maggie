@@ -80,7 +80,7 @@ function letter(){
     '<a class="envelope" href="#letter/1" aria-label="拆开信封"><span class="enclosed">亲爱的 Maggie，展信佳。</span>'+
     '<span class="fold"></span><span class="flap"></span><span class="bunny-stamp">'+bunny()+'</span>'+
     '<i class="wax">'+fish()+'</i><b>To Maggie</b></a>'+
-    link("letter/1",svg("letter")+"拆开信封","btn coral")+'<p>两页手写信　·　从圣迭戈寄往苏州</p></section>';
+    link("letter/1",svg("letter")+"拆开信封","btn coral")+'</section>';
   return '<section class="letter-view"><div class="page-tools">'+link("letter",svg("letter")+"收起","sub-button")+
     '<span>新年信　'+n+' / 2</span>'+btn("zoom",svg("zoom")+"放大看","sub-button",'aria-pressed="false"')+
     '</div><div class="paper-window" tabindex="0" aria-label="手写信">'+
